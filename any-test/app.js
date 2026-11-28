@@ -1,8 +1,8 @@
-// Reusable daily-exam app. Put your questions in questions.json (see README). No code changes needed.
+// Reusable daily-exam app. Questions always belong to the test you name. See README. No code changes needed.
 const CFG_KEY="studyapp-config";
 const MAX_DAYS=365;
 const PICS=["img/monitor.png","img/keyboard.png","img/smallmon.png","img/terminal.png","img/greenmon.png","img/device.png","img/board.png","img/keypad.png"];
-let CFG=null,Q=[],TOPICS=[],DAYS=[],loadError="",source="";
+let CFG=null,Q=[],TOPICS=[],DAYS=[],BUILTIN=[],draft=null,busy=false;
 let progress={days:{},topics:Object.create(null)};
 let S=null,timerId=null,NLS="studyapp-notes";
 
@@ -36,11 +36,38 @@ function parseQuestions(text){
       exp:str(x.keyIdea)?x.keyIdea:""};
   });
 }
-function useQuestions(list,from){Q=list;source=from;TOPICS=[...new Set(Q.map(q=>q.topic))];loadError=""}
-async function loadDefault(){
-  try{const r=await fetch("questions.json",{cache:"no-store"});if(!r.ok)throw new Error("Could not find questions.json ("+r.status+").");
-    useQuestions(parseQuestions(await r.text()),"questions.json")}
-  catch(e){Q=[];loadError=location.protocol==="file:"?"This page was opened straight from your computer, so the browser blocks reading questions.json. Use “load your own file” below and pick it.":e.message}
+function useQuestions(list){Q=list;TOPICS=[...new Set(Q.map(q=>q.topic))]}
+// questions.json is only for people who publish their own copy. It ships empty.
+async function loadBuiltin(){
+  try{const r=await fetch("questions.json",{cache:"no-store"});if(r.ok)BUILTIN=parseQuestions(await r.text())}
+  catch(e){BUILTIN=[]}
+}
+// Questions are saved under the test name, so one test never shows another test's questions.
+const qKey=name=>"studyapp-q-"+name.trim().toLowerCase();
+function questionsFor(name){
+  const n=name.trim().toLowerCase();
+  if(draft&&(draft.name===""||draft.name===n))return draft;
+  const saved=n&&read(qKey(n));
+  if(saved&&Array.isArray(saved.list)&&saved.list.length)return saved;
+  return BUILTIN.length?{list:BUILTIN,from:"questions.json"}:null;
+}
+
+// ---------- questions written by Claude ----------
+function questionPrompt(name,count){return "Write "+count+" original multiple-choice practice questions to help me study for this test: \""+name+"\". Every question must be about that subject. Do not copy questions from real exams. Group them into 4 to 8 topics. Each question has one correct answer, three wrong answers, a short plain-English reason for every answer, and a one-line key idea. Check that every correct answer is accurate."}
+const FORMAT='Reply with only JSON, no other text, in exactly this shape: {"questions":[{"topic":"...","question":"...","answer":"correct answer","why":"...","wrong":[{"answer":"...","why":"..."}],"keyIdea":"..."}]}';
+const text_={type:"string"};
+const obj=p=>({type:"object",properties:p,required:Object.keys(p),additionalProperties:false});
+const SCHEMA=obj({questions:{type:"array",items:obj({topic:text_,question:text_,answer:text_,why:text_,wrong:{type:"array",items:obj({answer:text_,why:text_})},keyIdea:text_})}});
+// AI replies: keep every good question and skip broken ones. (Files stay strict, so you learn what to fix.)
+function parseReply(s){
+  const a=s.indexOf("{"),b=s.lastIndexOf("}");if(a<0||b<a)throw new Error("Paste the whole reply, starting with { and ending with }.");
+  const text=s.slice(a,b+1);let data;
+  try{data=JSON.parse(text)}catch(e){return {list:parseQuestions(text),skipped:0}} // shows the JSON error
+  if(!data||!Array.isArray(data.questions)||!data.questions.length)return {list:parseQuestions(text),skipped:0};
+  const list=[];let skipped=0,first=null;
+  for(const q of data.questions){try{list.push(...parseQuestions(JSON.stringify({questions:[q]})))}catch(e){skipped++;first=first||e}}
+  if(!list.length)throw new Error("None of the questions could be used. "+first.message.replace(/^Question 1: /,"The first problem: "));
+  return {list,skipped};
 }
 
 // ---------- plan ----------
@@ -95,29 +122,58 @@ function setupView(){
   f.append(el("h1","big","set up your test"));
   f.append(el("p",null,"Name your test and choose how many days you have to study. Your plan, scores and notes stay in this browser."));
   const field=(id,label,type,value,ph)=>{const l=el("label",null,label);l.htmlFor=id;const i=el("input");i.id=id;i.type=type;i.value=value;i.placeholder=ph;f.append(l,i);return i};
-  const name=field("tname","Test name","text",CFG?CFG.name:"","e.g. Biology Final");name.maxLength=60;
+  const name=field("tname","Test name or subject","text",CFG?CFG.name:"","e.g. High school biology: cells and genetics");name.maxLength=120;
   const days=field("tdays","Number of days","number",CFG?CFG.days:"","e.g. 14");days.min=1;days.max=MAX_DAYS;
-  const info=el("p",null,Q.length?"Questions loaded: "+Q.length+" in "+TOPICS.length+" topic(s), from "+source+".":"No questions loaded yet.");
-  const fl=el("label",null,"Load your own file (optional)");fl.htmlFor="tfile";
-  const file=el("input");file.id="tfile";file.type="file";file.accept=".json,application/json";
-  const err=el("div","err",loadError);err.setAttribute("role","alert");err.classList.toggle("hidden",!loadError);
+  const info=el("p");info.id="qinfo";
+  const err=el("div","err hidden");err.setAttribute("role","alert");
   const show=m=>{err.textContent=m;err.classList.toggle("hidden",!m)};
+  const refresh=()=>{const n=name.value.trim(),have=questionsFor(n);
+    info.textContent=have?(have.skipped?"Using "+have.list.length+" of "+(have.list.length+have.skipped)+" questions from "+have.from+"; "+have.skipped+" had problems.":"Ready: "+have.list.length+" questions from "+have.from+"."):n?"No questions about “"+n+"” yet. Add them with one of the choices below.":"Type your test name, then add questions about it."};
+  name.oninput=refresh;
+  const need=()=>{const n=name.value.trim();if(!n)show("Type your test name first.");return n};
+  // 1. write here with an API key
+  const cl=el("label",null,"How many questions should Claude write?");cl.htmlFor="tcount";
+  const count=el("select");count.id="tcount";[20,40,60].forEach(v=>{const o=el("option",null,String(v));o.value=v;count.append(o)});count.value=40;
+  async function generate(){
+    const n=need();if(!n||busy)return;
+    if(!window.CLAUDE){show("The Claude connection did not load. Refresh the page.");return}
+    if(!CLAUDE.connected()){show("Connect your API key in the panel that just opened, then press this again. No key? Use “get them from Claude” instead.");CLAUDE.openConnect();return}
+    busy=true;show("");const wanted=count.value;info.textContent="Claude is writing "+wanted+" questions about “"+n+"”. This can take a few minutes. Keep this page open.";
+    try{const reply=await CLAUDE.writeJSON(questionPrompt(n,wanted),SCHEMA,chars=>{info.textContent="Writing questions about “"+n+"”… "+Math.round(chars/1000)+"k characters so far."});
+      draft={...parseReply(reply),from:"Claude",name:n.toLowerCase()};refresh();busy=false}
+    catch(e){busy=false;refresh();show(e.message)}
+  }
+  const write_=pill("write them here (API key)","out",generate);write_.id="twrite";
+  // 2. any Claude account: ask on claude.ai, paste the reply back
+  const get=pill("get them from Claude (no key)","out",()=>{const n=need();if(!n)return;
+    const full=questionPrompt(n,count.value)+" "+FORMAT;
+    try{navigator.clipboard.writeText(full).catch(()=>{})}catch(e){}
+    window.open("https://claude.ai/new?q="+encodeURIComponent(full),"_blank","noopener");
+    show("");info.textContent="Claude is opening in a new tab (the request is also copied). Send it, copy the whole reply, and paste it below."});get.id="tget";
+  const r1=el("div","row");r1.style.marginTop="10px";r1.append(get,write_);
+  const pl=el("label",null,"Paste Claude’s reply here");pl.htmlFor="tpaste";
+  const paste=el("textarea");paste.id="tpaste";paste.rows=4;
+  const use=pill("use pasted questions","out",()=>{const n=need();if(!n)return;
+    try{draft={...parseReply(paste.value),from:"your pasted text",name:n.toLowerCase()};paste.value="";show("");refresh()}catch(e){show(e.message)}});use.id="tuse";
+  // 3. own file
+  const fl=el("label",null,"Or load your own question file");fl.htmlFor="tfile";
+  const file=el("input");file.id="tfile";file.type="file";file.accept=".json,application/json";
   file.onchange=async()=>{const x=file.files[0];if(!x)return;
-    try{const text=await x.text();useQuestions(parseQuestions(text),x.name);
-      if(!write("studyapp-file",{text,name:x.name}))show("Loaded, but too large to remember. You will need to pick it again next visit.");else show("");
-      info.textContent="Questions loaded: "+Q.length+" in "+TOPICS.length+" topic(s), from "+source+"."}
+    try{draft={list:parseQuestions(await x.text()),from:x.name,name:name.value.trim().toLowerCase()};show("");refresh()}
     catch(e){show(e.message);file.value=""}};
   const row=el("div","row");const go=el("button","pill lg","start studying ↗");go.type="submit";row.append(go);
-  if(source&&source!=="questions.json")row.append(pill("use the built-in questions.json","out",async()=>{try{localStorage.removeItem("studyapp-file")}catch(e){}source="";await loadDefault();setupView()}));
-  f.append(info,fl,file,err,row);
-  f.onsubmit=e=>{e.preventDefault();const n=name.value.trim(),d=Number(days.value);
+  f.append(info,cl,count,r1,pl,paste,use,fl,file,err,row);
+  f.onsubmit=e=>{e.preventDefault();if(busy)return;const n=name.value.trim(),d=Number(days.value);
     if(!n)return show("Type a test name.");
     if(!Number.isInteger(d)||d<1||d>MAX_DAYS)return show("Number of days must be a whole number from 1 to "+MAX_DAYS+".");
-    if(!Q.length)return show("Load a questions file first.");
+    if(!questionsFor(n))return show("Add questions about “"+n+"” first: get them from Claude, write them here, or load a file.");
+    const have=questionsFor(n);useQuestions(have.list);
+    const kept=have.from==="questions.json"||write(qKey(n),{list:have.list,from:have.from});draft=null;
     const same=CFG&&CFG.name.toLowerCase()===n.toLowerCase()&&CFG.days===d;
     const t=new Date();CFG={name:n,days:d,start:same?CFG.start:new Date(t.getFullYear(),t.getMonth(),t.getDate()).getTime()};
-    write(CFG_KEY,CFG);start()};
-  app.append(f);
+    write(CFG_KEY,CFG);start();
+    if(!kept)alert("This browser could not save the questions. You will need to add them again next visit.")};
+  app.append(f);refresh();
 }
 function start(){DAYS=buildPlan(CFG.days);loadProgress();document.title=CFG.name+" · Daily Exams";home()}
 
@@ -327,10 +383,9 @@ function notesView(){
 (async()=>{
   const c=read(CFG_KEY);
   if(c&&typeof c.name==="string"&&c.days>=1&&c.days<=MAX_DAYS&&c.start)CFG=c;
-  const saved=read("studyapp-file");
-  if(saved){try{useQuestions(parseQuestions(saved.text),saved.name)}catch(e){}}
-  if(!Q.length)await loadDefault();
-  if(CFG&&Q.length)start();else setupView();
+  await loadBuiltin();
+  const have=CFG&&questionsFor(CFG.name);
+  if(have){useQuestions(have.list);start()}else setupView();
 })();
 
 // ---------- AI tutor hookup (see tutor.js) ----------

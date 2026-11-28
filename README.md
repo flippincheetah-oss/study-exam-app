@@ -21,13 +21,18 @@ Scores and notes are saved only in your own browser. Clearing your browser data 
 ## Use the any-test version
 
 1. Open the live site.
-2. Type your test name and the number of days (1 to 365).
-3. To use your own questions, press **Load your own file** and pick your `.json` file. It stays on your computer.
+2. Type your test name or subject and the number of days (1 to 365). A detailed name gives better questions, for example "High school biology: cells and genetics".
+3. Add questions about that subject, in one of three ways:
+   - **Get them from Claude (no key):** needs a Claude account. A new tab opens with the request filled in and copied. Send it, copy the whole reply, paste it into the app and press **use pasted questions**.
+   - **Write them here (API key):** connect a key (see below). The app writes the questions for you. This uses your API credit.
+   - **Load your own file:** pick a `.json` question file.
 4. Press **start studying**.
+
+Questions are saved in your browser under the test name, so each test keeps its own. AI-written questions can contain mistakes, so check anything that looks wrong against your class material.
 
 The plan covers your topics in order, adds mixed review if there are spare days, and ends with a timed practice exam.
 
-If you load nothing, it uses the built-in `questions.json` (the Security+ questions).
+To try it without writing anything, load [`any-test/security-plus-example.json`](any-test/security-plus-example.json).
 
 ## Optional AI tutor (Claude)
 
@@ -86,7 +91,7 @@ Rules that avoid most mistakes:
 
 If something is wrong, the app tells you which question and field to fix.
 
-**To publish your own copy:** fork this repository, replace `any-test/questions.json` with your file, and turn on GitHub Pages in the repository settings.
+**To publish your own copy:** fork this repository, replace `any-test/questions.json` (it ships empty) with your file, and turn on GitHub Pages in the repository settings. Your questions then load for everyone who visits.
 
 ## Run it on your computer
 

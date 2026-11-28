@@ -200,3 +200,5 @@ body.dark #askFab{border-color:#f1f1ef}
 #askNote:empty{display:none}
 .askForm{flex-wrap:wrap;justify-content:flex-end}
 .askForm textarea{flex:1 1 100%}
+.setup select,.setup textarea{font:inherit;font-size:16px;background:#fff;color:var(--ink);border:1px solid var(--ink);border-radius:12px;padding:8px 12px}
+.setup textarea{width:100%;margin-bottom:8px;resize:vertical}

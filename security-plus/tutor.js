@@ -54,7 +54,7 @@ async function connect(e){
   btn.disabled=true;$("askNote").textContent="Checking your key…";
   try{const c=await client(k);await c.models.retrieve(model());
     forgetKey();memKey=k;try{store($("askRemember").checked?"localStorage":"sessionStorage").setItem(KEY,k)}catch(x){}
-    input.value="";draw()}
+    input.value="";$("askLog").innerHTML="";draw()}
   catch(x){$("askNote").textContent=explain(x)}
   btn.disabled=false;
 }
@@ -113,6 +113,21 @@ $("askOff").onclick=()=>{forgetKey();memKey="";history=[];$("askLog").innerHTML=
 $("askOpen").onclick=openInClaude;
 $("askForm").onsubmit=e=>{e.preventDefault();if(!key())return openInClaude();const i=$("askIn"),t=i.value;if(busy)return;i.value="";send(t)};
 $("askIn").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("askForm").requestSubmit()}};
+// Used by the setup screen to write questions with the visitor's own key.
+window.CLAUDE={connected:()=>!!key(),
+  openConnect(){panel.classList.remove("hidden");draw();panel.querySelector("details").open=true;$("askKey").focus()},
+  async writeJSON(prompt,schema,onProgress){
+    let r;
+    try{const c=await client(key()),m=model();
+      const params={model:m,max_tokens:64000,output_config:{effort:"medium",format:{type:"json_schema",schema}},messages:[{role:"user",content:prompt}]};
+      const stream=m.startsWith("claude-haiku")?c.messages.stream(params):c.beta.messages.stream({...params,betas:["server-side-fallback-2026-07-01"],fallbacks:"default"});
+      let chars=0;stream.on("text",d=>{chars+=d.length;onProgress(chars)});
+      r=await stream.finalMessage()}
+    catch(x){throw new Error(explain(x))}
+    if(r.stop_reason==="refusal")throw new Error("Claude declined to write questions for that subject. Try describing it another way.");
+    if(r.stop_reason==="max_tokens")throw new Error("The reply was cut off. Choose fewer questions and try again.");
+    return r.content.filter(b=>b.type==="text").map(b=>b.text).join("");
+  }};
 // Hidden during timed exams.
 window.tutorSync=()=>{const off=T().inExam();fab.classList.toggle("hidden",off);if(off)panel.classList.add("hidden");else if(!panel.classList.contains("hidden"))chips()};
 tutorSync();
