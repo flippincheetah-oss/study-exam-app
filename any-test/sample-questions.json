@@ -1,0 +1,109 @@
+{
+  "questions": [
+    {
+      "topic": "Biology",
+      "question": "Which part of a cell releases most of its usable energy?",
+      "answer": "Mitochondrion",
+      "why": "Mitochondria make most of the cell's ATP.",
+      "wrong": [
+        {
+          "answer": "Nucleus",
+          "why": "The nucleus holds the DNA."
+        },
+        {
+          "answer": "Ribosome",
+          "why": "Ribosomes build proteins."
+        },
+        {
+          "answer": "Cell membrane",
+          "why": "The membrane controls what goes in and out."
+        }
+      ],
+      "keyIdea": "Mitochondria = energy."
+    },
+    {
+      "topic": "Math",
+      "question": "What is 15% of 80?",
+      "answer": "12",
+      "why": "10% is 8 and 5% is 4, so 15% is 12.",
+      "wrong": [
+        {
+          "answer": "15",
+          "why": "15 is the percentage, not the result."
+        },
+        {
+          "answer": "8",
+          "why": "That is only 10%."
+        },
+        {
+          "answer": "16",
+          "why": "That is 20%."
+        }
+      ],
+      "keyIdea": "Split percentages into easy parts."
+    },
+    {
+      "topic": "History",
+      "question": "In which year did humans first walk on the Moon?",
+      "answer": "1969",
+      "why": "Apollo 11 landed in July 1969.",
+      "wrong": [
+        {
+          "answer": "1959",
+          "why": "Crewed spaceflight had not started yet."
+        },
+        {
+          "answer": "1975",
+          "why": "Moon landings had ended by then."
+        },
+        {
+          "answer": "1981",
+          "why": "That is the first Space Shuttle flight."
+        }
+      ],
+      "keyIdea": "Apollo 11 = 1969."
+    },
+    {
+      "topic": "English",
+      "question": "Which word is an adverb in: 'The dog ran quickly home'?",
+      "answer": "quickly",
+      "why": "It describes how the dog ran.",
+      "wrong": [
+        {
+          "answer": "dog",
+          "why": "'Dog' is a noun."
+        },
+        {
+          "answer": "ran",
+          "why": "'Ran' is a verb."
+        },
+        {
+          "answer": "The",
+          "why": "'The' is an article."
+        }
+      ],
+      "keyIdea": "Adverbs often say how something happens."
+    },
+    {
+      "topic": "Computers",
+      "question": "What does CPU stand for?",
+      "answer": "Central processing unit",
+      "why": "The CPU carries out a program's instructions.",
+      "wrong": [
+        {
+          "answer": "Computer power unit",
+          "why": "That is not what CPU means."
+        },
+        {
+          "answer": "Central program utility",
+          "why": "That is not what CPU means."
+        },
+        {
+          "answer": "Core printing unit",
+          "why": "It has nothing to do with printing."
+        }
+      ],
+      "keyIdea": "The CPU is the processor."
+    }
+  ]
+}

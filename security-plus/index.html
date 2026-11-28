@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security+ Daily Exams</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sheet">
+  <nav>
+    <button class="mark" id="homeBtn" aria-label="Home">
+      <svg viewBox="0 0 34 20" aria-hidden="true"><rect x="1" y="1" width="20" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="5" y="5" width="12" height="7" fill="currentColor"/><rect x="8" y="17" width="6" height="2" fill="currentColor"/><path d="M27 4v12M21 10h12" stroke="currentColor" stroke-width="3"/></svg>
+      sec+ daily
+    </button>
+    <div class="links"><a data-go="today">Today</a><a data-go="calendar">Calendar</a><a data-go="exams">Practice exams</a><a data-go="stats">Stats</a><a data-go="notes">Notes</a></div>
+    <div class="spacer"></div>
+    <div class="bag">Day <span class="dot" id="dayDot">1</span></div>
+  </nav>
+  <div class="bracket"></div>
+  <main id="app"></main>
+</div>
+
+<script src="questions.js"></script>
+<script src="app.js"></script>
+<script src="tutor.js"></script>
+</body>
+</html>
