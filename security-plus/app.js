@@ -74,16 +74,35 @@ function buildQuiz(n){
   else if(type==="pbq") qs=PBQ.qs.map(q=>mk(q,q[3]));
   else if(type==="rest") qs=pick(allQ(),10);
   else if(type==="warmup") qs=pick(allQ(),15);
-  return shuffle(qs).map(x=>{const order=shuffle([0,1,2,3]);return {...x,opts:order.map(i=>x.opts[i]),whys:order.map(i=>x.whys[i]),ans:order.indexOf(0)}});
+  return prep(qs);
 }
+function prep(qs){return shuffle(qs).map(x=>{const order=shuffle([0,1,2,3]);return {...x,opts:order.map(i=>x.opts[i]),whys:order.map(i=>x.whys[i]),ans:order.indexOf(0)}})}
+const POOL=()=>allQ().concat(PBQ.qs.map(q=>mk(q,q[3])));
 
 // ---------- progress ----------
-let progress={days:{},dom:{}};
+let progress={days:{},dom:{},q:{}};
 const LS="secplus701-progress";
 function loadLocal(){try{const s=localStorage.getItem(LS);if(s)progress=JSON.parse(s)}catch(e){}}
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(progress))}catch(e){}}
 function save(){saveLocal()}
 loadLocal();
+
+// ---------- missed questions ----------
+// Every answer is remembered by a short code for the question text. Wrong answers go on a list until you get them right.
+const MISSED_DAY=[0,"Missed questions","missed"];
+function qkey(t){let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return (h>>>0).toString(36)}
+function trackQ(q,ok){const Q_=progress.q=progress.q||{};const k=qkey(q.q);const r=Q_[k]||{n:0,w:0,f:ok?1:0,r:1};r.n++;if(ok)r.r=1;else{r.w++;r.r=0}Q_[k]=r}
+function missedPool(){const Q_=progress.q||{};return POOL().filter(x=>{const r=Q_[qkey(x.q)];return r&&r.r===0})}
+function startMissed(){const pool=missedPool();if(!pool.length)return;
+  S={n:0,missed:true,qs:prep(pick(pool,25)),i:0,picks:[],exam:false,end:null,right:0};clearInterval(timerId);renderQ()}
+function missedSection(){
+  const sec=el("section");sec.id="missed";sec.append(el("h2","big","missed questions"));
+  const n=missedPool().length,tracked=Object.keys(progress.q||{}).length;
+  const cols=el("div","cols");cols.style.marginTop="18px";
+  cols.append(el("div","lead",n?n+" question"+(n===1?"":"s")+" you got wrong and haven't answered right since.":tracked?"No missed questions right now. Nice work.":"Nothing yet. Questions you get wrong show up here."),
+    el("div","small","Get one right in this test and it leaves the list. Tracking starts from the first test you finish."),
+    n?pill("start missed-question test ↗",null,startMissed):el("div"));
+  sec.append(cols);return sec}
 
 // ---------- helpers ----------
 const app=document.getElementById("app");
@@ -164,7 +183,7 @@ function home(){NV=false;setTimeout(()=>window.tutorSync&&tutorSync());
     p.append(h,img(pic));
     const f=el("div","foot");f.append(el("span",null,"day "+n+" · "+fmt(dateOf(n))+" · 90 questions · 90 min · best "+bestTxt(n)),el("span","arrowdot","↗"));
     p.append(f);p.onclick=()=>startQuiz(n);ps.append(p)});
-  ex.append(ps);app.append(ex);
+  ex.append(ps);app.append(ex);app.append(missedSection());
 
   const note=el("div","note");note.append(el("span",null,"Scores and notes save in this browser only."),pill("restart plan from today","out",()=>{if(confirm("Make today Day 1? Your scores and notes are kept.")){START=setStart();document.getElementById("dayDot").textContent=todayNum();home()}}),el("span",null,"Practice questions written to the SY0-701 objectives. Not official CompTIA questions. Not affiliated with CompTIA."));
   app.append(note);
@@ -183,12 +202,12 @@ function weekOf(n){return WEEKS.find(w=>n>=w[0]&&n<=w[1])[2]}
 function tick(){const t=document.getElementById("timer");if(!S||!S.exam)return;const left=Math.max(0,S.end-Date.now());if(t)t.textContent=Math.floor(left/60000)+":"+String(Math.floor(left/1000)%60).padStart(2,"0");if(left<=0){clearInterval(timerId);finish()}}
 function renderQ(){
   setDark(true);setTimeout(()=>window.tutorSync&&tutorSync());app.innerHTML="";window.scrollTo(0,0);
-  const q=S.qs[S.i];const d=DAYS[S.n-1];
-  app.append(el("div","crumbs","home > calendar > "+weekOf(S.n)+" > day "+S.n+" > question "+(S.i+1)));
+  const q=S.qs[S.i];const d=S.missed?MISSED_DAY:DAYS[S.n-1];
+  app.append(el("div","crumbs",(S.missed?"home > missed questions > question "+(S.i+1):"home > calendar > "+weekOf(S.n)+" > day "+S.n+" > question "+(S.i+1))));
   const pr=el("div","prog");const fi=el("i");fi.style.width=(S.i/S.qs.length*100)+"%";pr.append(fi);app.append(pr);
   const g=el("div","quiz");
   // left specs
-  const sp=el("div","specs");const ttl=el("span","ttl");ttl.append(el("div",null,lower(d[1])),el("div",null,"“day "+S.n+"”"));sp.append(ttl);
+  const sp=el("div","specs");const ttl=el("span","ttl");ttl.append(el("div",null,lower(d[1])),el("div",null,S.missed?"“missed”":"“day "+S.n+"”"));sp.append(ttl);
   [["Question",(S.i+1)+" of "+S.qs.length],["Domain",q.d?q.d+" · "+DOMAINS[q.d]:"mixed"],["Mode",S.exam?"Timed exam":"Practice"],["Score so far",S.exam?"hidden until end":S.right+" / "+S.i]].forEach(([k,v])=>{const r=el("div");r.append(el("span",null,k),el("span",null,v));sp.append(r)});
   if(S.exam){const tm=el("div","timer");tm.id="timer";sp.append(tm)}
   // center question
@@ -229,20 +248,20 @@ function finish(){
   clearInterval(timerId);setTimeout(()=>window.tutorSync&&tutorSync());
   const total=S.qs.length;let correct=0;const misses=[];
   S.qs.forEach((q,i)=>{const ok=S.picks[i]===q.ans;if(ok)correct++;else misses.push({q,pick:S.picks[i]});
-    if(q.d){progress.dom[q.d]=progress.dom[q.d]||{c:0,t:0};progress.dom[q.d].t++;if(ok)progress.dom[q.d].c++}});
+    if(S.picks[i]!=null)trackQ(q,ok);if(q.d&&!S.missed){progress.dom[q.d]=progress.dom[q.d]||{c:0,t:0};progress.dom[q.d].t++;if(ok)progress.dom[q.d].c++}});
   const pct=Math.round(correct/total*100);
-  const prev=progress.days[S.n];progress.days[S.n]={best:Math.max(pct,prev?prev.best:0),last:pct,att:(prev?prev.att:0)+1};
+  if(!S.missed){const prev=progress.days[S.n];progress.days[S.n]={best:Math.max(pct,prev?prev.best:0),last:pct,att:(prev?prev.att:0)+1}}
   save();
   setDark(false);app.innerHTML="";window.scrollTo(0,0);
   const sc=el("h1","score");sc.append("sco",img(PICS[S.n%PICS.length]),"re");app.append(sc);
   const big=el("h1","score");big.style.marginTop="0";big.textContent=pct+"%";app.append(big);
   const box=el("div","box");
-  box.append(el("div",null,"Day "+S.n+" — "+DAYS[S.n-1][1]+". "+correct+" of "+total+" correct."));
-  box.append(el("div",null,pct>=85?"Great work. You're on track.":pct>=70?"Close. Review the misses below, then retake.":"Rewatch this lesson's videos, then retake."));
-  if(DAYS[S.n-1][2]!=="lesson"){const by={};S.qs.forEach((q,i)=>{if(!q.d)return;by[q.d]=by[q.d]||{c:0,t:0};by[q.d].t++;if(S.picks[i]===q.ans)by[q.d].c++});
+  box.append(el("div",null,(S.missed?"Missed questions. ":"Day "+S.n+" — "+DAYS[S.n-1][1]+". ")+correct+" of "+total+" correct."));
+  box.append(el("div",null,pct>=85?"Great work. You're on track.":pct>=70?"Close. Review the misses below, then retake.":(S.missed?"Retake to clear the ones you still miss.":"Rewatch this lesson's videos, then retake.")));
+  if(!S.missed&&DAYS[S.n-1][2]!=="lesson"){const by={};S.qs.forEach((q,i)=>{if(!q.d)return;by[q.d]=by[q.d]||{c:0,t:0};by[q.d].t++;if(S.picks[i]===q.ans)by[q.d].c++});
     Object.keys(by).sort().forEach(d=>box.append(el("div",null,"Domain "+d+" · "+DOMAINS[d]+": "+Math.round(by[d].c/by[d].t*100)+"%")))}
   const r=el("div","row");r.style.marginTop="12px";
-  const n=S.n;r.append(pill("retake",null,()=>startQuiz(n)),pill("back to calendar","out",()=>{S=null;home()}));box.append(r);
+  const n=S.n,wasMissed=S.missed;r.append(pill("retake",null,()=>wasMissed?startMissed():startQuiz(n)),pill("back to calendar","out",()=>{S=null;home()}));box.append(r);
   app.append(box);
   if(misses.length){const sec=el("section");sec.style.marginTop="70px";sec.append(el("h2","big","review misses"));
     const wrap=el("div");wrap.style.marginTop="18px";

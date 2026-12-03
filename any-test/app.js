@@ -3,14 +3,14 @@ const CFG_KEY="studyapp-config";
 const MAX_DAYS=365;
 const PICS=["img/monitor.png","img/keyboard.png","img/smallmon.png","img/terminal.png","img/greenmon.png","img/device.png","img/board.png","img/keypad.png"];
 let CFG=null,Q=[],TOPICS=[],DAYS=[],BUILTIN=[],draft=null,busy=false;
-let progress={days:{},topics:Object.create(null)};
+let progress={days:{},topics:Object.create(null),q:{}};
 let S=null,timerId=null,NLS="studyapp-notes";
 
 // ---------- storage ----------
 function read(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 function write(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function keyFor(kind){return "studyapp-"+kind+"-"+CFG.name.toLowerCase()}
-function loadProgress(){const p=read(keyFor("progress-"+CFG.days))||{};progress={days:p.days||{},topics:Object.assign(Object.create(null),p.topics)};NLS=keyFor("notes")}
+function loadProgress(){const p=read(keyFor("progress-"+CFG.days))||{};progress={days:p.days||{},topics:Object.assign(Object.create(null),p.topics),q:p.q||{}};NLS=keyFor("notes")}
 function save(){write(keyFor("progress-"+CFG.days),progress)}
 
 // ---------- questions file ----------
@@ -97,8 +97,27 @@ function buildQuiz(n){
   else if(d.type==="exam")qs=pick(Q,examSize());
   else if(d.type==="weak"){const w=weakTopics().slice(0,2);qs=pick(w.length?Q.filter(q=>w.includes(q.topic)):Q,25)}
   else qs=pick(Q,20);
-  return qs.map(x=>{const order=shuffle(x.opts.map((_,i)=>i));return {...x,opts:order.map(i=>x.opts[i]),whys:order.map(i=>x.whys[i]),ans:order.indexOf(0)}});
+  return prep(qs);
 }
+function prep(qs){return qs.map(x=>{const order=shuffle(x.opts.map((_,i)=>i));return {...x,opts:order.map(i=>x.opts[i]),whys:order.map(i=>x.whys[i]),ans:order.indexOf(0)}})}
+
+
+// ---------- missed questions ----------
+// Every answer is remembered by a short code for the question text. Wrong answers go on a list until you get them right.
+const MISSED_DAY={title:"Missed questions",type:"missed"};
+function qkey(t){let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return (h>>>0).toString(36)}
+function trackQ(q,ok){const Q_=progress.q=progress.q||{};const k=qkey(q.q);const r=Q_[k]||{n:0,w:0,f:ok?1:0,r:1};r.n++;if(ok)r.r=1;else{r.w++;r.r=0}Q_[k]=r}
+function missedPool(){const Q_=progress.q||{};return Q.filter(x=>{const r=Q_[qkey(x.q)];return r&&r.r===0})}
+function startMissed(){const pool=missedPool();if(!pool.length)return;
+  S={n:0,missed:true,qs:prep(pick(pool,25)),i:0,picks:[],exam:false,end:null,right:0};clearInterval(timerId);renderQ()}
+function missedSection(){
+  const sec=el("section");sec.id="missed";sec.append(el("h2","big","missed questions"));
+  const n=missedPool().length,tracked=Object.keys(progress.q||{}).length;
+  const cols=el("div","cols");cols.style.marginTop="18px";
+  cols.append(el("div","lead",n?n+" question"+(n===1?"":"s")+" you got wrong and haven't answered right since.":tracked?"No missed questions right now. Nice work.":"Nothing yet. Questions you get wrong show up here."),
+    el("div","small","Get one right in this test and it leaves the list. Tracking starts from the first test you finish."),
+    n?pill("start missed-question test ↗",null,startMissed):el("div"));
+  sec.append(cols);return sec}
 
 // ---------- helpers ----------
 const app=document.getElementById("app");
@@ -228,7 +247,7 @@ function home(){NV=false;setTimeout(()=>window.tutorSync&&tutorSync());
   const ps=el("div","posters");const po=el("button","poster");po.type="button";
   po.append(el("h3",null,"final exam"),img(PICS[2]));
   const f=el("div","foot");f.append(el("span",null,"day "+N+" · "+examSize()+" questions · "+examSize()+" min · best "+bestTxt(N)),el("span","arrowdot","↗"));
-  po.append(f);po.onclick=()=>startQuiz(N);ps.append(po);ex.append(ps);app.append(ex);
+  po.append(f);po.onclick=()=>startQuiz(N);ps.append(po);ex.append(ps);app.append(ex);app.append(missedSection());
 
   app.append(el("div","note","Scores and notes save in this browser only."));
 }
@@ -244,11 +263,11 @@ function startQuiz(n){
 function tick(){const t=document.getElementById("timer");if(!S||!S.exam)return;const left=Math.max(0,S.end-Date.now());if(t)t.textContent=Math.floor(left/60000)+":"+String(Math.floor(left/1000)%60).padStart(2,"0");if(left<=0){clearInterval(timerId);finish()}}
 function renderQ(){
   setDark(true);setTimeout(()=>window.tutorSync&&tutorSync());app.innerHTML="";window.scrollTo(0,0);
-  const q=S.qs[S.i];const d=DAYS[S.n-1];
-  app.append(el("div","crumbs","home > calendar > day "+S.n+" > question "+(S.i+1)));
+  const q=S.qs[S.i];const d=S.missed?MISSED_DAY:DAYS[S.n-1];
+  app.append(el("div","crumbs",(S.missed?"home > missed questions > question "+(S.i+1):"home > calendar > day "+S.n+" > question "+(S.i+1))));
   const pr=el("div","prog");const fi=el("i");fi.style.width=(S.i/S.qs.length*100)+"%";pr.append(fi);app.append(pr);
   const g=el("div","quiz");
-  const sp=el("div","specs");const ttl=el("span","ttl");ttl.append(el("div",null,d.title),el("div",null,"“day "+S.n+"”"));sp.append(ttl);
+  const sp=el("div","specs");const ttl=el("span","ttl");ttl.append(el("div",null,d.title),el("div",null,S.missed?"“missed”":"“day "+S.n+"”"));sp.append(ttl);
   [["Question",(S.i+1)+" of "+S.qs.length],["Topic",q.topic],["Mode",S.exam?"Timed exam":"Practice"],["Score so far",S.exam?"hidden until end":S.right+" / "+S.i]].forEach(([k,v])=>{const r=el("div");r.append(el("span",null,k),el("span",null,v));sp.append(r)});
   if(S.exam){const tm=el("div","timer");tm.id="timer";sp.append(tm)}
   const ctr=el("div");ctr.append(el("div","qtext",q.q));const fb=el("div");fb.id="fb";ctr.append(fb);
@@ -287,20 +306,20 @@ function finish(){
   clearInterval(timerId);setTimeout(()=>window.tutorSync&&tutorSync());
   const total=S.qs.length;let correct=0;const misses=[];
   S.qs.forEach((q,i)=>{const ok=S.picks[i]===q.ans;if(ok)correct++;else misses.push({q,pick:S.picks[i]});
-    const x=progress.topics[q.topic]=progress.topics[q.topic]||{c:0,t:0};x.t++;if(ok)x.c++});
+    if(S.picks[i]!=null)trackQ(q,ok);if(S.missed)return;const x=progress.topics[q.topic]=progress.topics[q.topic]||{c:0,t:0};x.t++;if(ok)x.c++});
   const pct=Math.round(correct/total*100);
-  const prev=progress.days[S.n];progress.days[S.n]={best:Math.max(pct,prev?prev.best:0),last:pct,att:(prev?prev.att:0)+1};
+  if(!S.missed){const prev=progress.days[S.n];progress.days[S.n]={best:Math.max(pct,prev?prev.best:0),last:pct,att:(prev?prev.att:0)+1}}
   save();
   setDark(false);app.innerHTML="";window.scrollTo(0,0);
   const sc=el("h1","score");sc.append("sco",img(PICS[S.n%PICS.length]),"re");app.append(sc);
   const big=el("h1","score");big.style.marginTop="0";big.textContent=pct+"%";app.append(big);
   const box=el("div","box");
-  box.append(el("div",null,"Day "+S.n+" — "+DAYS[S.n-1].title+". "+correct+" of "+total+" correct."));
-  box.append(el("div",null,pct>=85?"Great work. You're on track.":pct>=70?"Close. Review the misses below, then retake.":"Review this topic, then retake."));
-  if(DAYS[S.n-1].type!=="lesson"){const by=Object.create(null);S.qs.forEach((q,i)=>{by[q.topic]=by[q.topic]||{c:0,t:0};by[q.topic].t++;if(S.picks[i]===q.ans)by[q.topic].c++});
+  box.append(el("div",null,(S.missed?"Missed questions. ":"Day "+S.n+" — "+DAYS[S.n-1].title+". ")+correct+" of "+total+" correct."));
+  box.append(el("div",null,pct>=85?"Great work. You're on track.":pct>=70?"Close. Review the misses below, then retake.":(S.missed?"Retake to clear the ones you still miss.":"Review this topic, then retake.")));
+  if(!S.missed&&DAYS[S.n-1].type!=="lesson"){const by=Object.create(null);S.qs.forEach((q,i)=>{by[q.topic]=by[q.topic]||{c:0,t:0};by[q.topic].t++;if(S.picks[i]===q.ans)by[q.topic].c++});
     Object.keys(by).forEach(k=>box.append(el("div",null,k+": "+Math.round(by[k].c/by[k].t*100)+"%")))}
   const r=el("div","row");r.style.marginTop="12px";
-  const n=S.n;r.append(pill("retake",null,()=>startQuiz(n)),pill("back to calendar","out",()=>{S=null;home()}));box.append(r);
+  const n=S.n,wasMissed=S.missed;r.append(pill("retake",null,()=>wasMissed?startMissed():startQuiz(n)),pill("back to calendar","out",()=>{S=null;home()}));box.append(r);
   app.append(box);
   if(misses.length){const sec=el("section");sec.style.marginTop="70px";sec.append(el("h2","big","review misses"));
     const wrap=el("div");wrap.style.marginTop="18px";

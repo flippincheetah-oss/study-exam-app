@@ -66,19 +66,19 @@
     {
       "topic": "1.1 Security controls",
       "question": "Which of these is an OPERATIONAL control rather than a managerial one?",
-      "answer": "Security guards checking badges at the front desk",
+      "answer": "Guards checking badges at the front desk",
       "why": "Operational controls are carried out by people day to day.",
       "wrong": [
         {
-          "answer": "A risk assessment performed each year",
+          "answer": "A risk assessment that management performs each year",
           "why": "Risk assessments are planning work, which is managerial."
         },
         {
-          "answer": "An acceptable use policy",
+          "answer": "An acceptable use policy that every employee signs",
           "why": "Policies are written rules, which makes them managerial."
         },
         {
-          "answer": "A data classification standard",
+          "answer": "A data classification standard approved by management",
           "why": "Standards are documented rules from management, so they are managerial."
         }
       ],
@@ -192,19 +192,19 @@
     {
       "topic": "1.1 Security controls",
       "question": "Disk encryption is turned on for all laptops. A laptop is stolen, but the data can't be read. What did the encryption do?",
-      "answer": "Acted as a technical, preventive control",
+      "answer": "A technical, preventive control",
       "why": "Software enforced it, and it stopped the data from being exposed.",
       "wrong": [
         {
-          "answer": "Acted as a corrective control",
+          "answer": "A corrective control that fixed the damage",
           "why": "Nothing was fixed afterward. The exposure was prevented in the first place."
         },
         {
-          "answer": "Acted as a physical control",
+          "answer": "A physical control built into the laptop",
           "why": "Encryption is done by software, not a physical barrier."
         },
         {
-          "answer": "Acted as a deterrent control",
+          "answer": "A deterrent control that discourages theft",
           "why": "A thief can't see the encryption, and it doesn't discourage the theft."
         }
       ],
@@ -259,15 +259,15 @@
       "why": "The PEP sits in the traffic path and allows or blocks the actual connection.",
       "wrong": [
         {
-          "answer": "Policy engine",
+          "answer": "Policy engine and its decision logic",
           "why": "The policy engine makes decisions, which is control-plane work."
         },
         {
-          "answer": "Policy administrator",
+          "answer": "Policy administrator that sets up sessions",
           "why": "The administrator sets up sessions based on decisions, which is control-plane work."
         },
         {
-          "answer": "Adaptive identity",
+          "answer": "Adaptive identity scoring",
           "why": "Adaptive identity is part of how decisions get made in the control plane."
         }
       ],
@@ -276,19 +276,19 @@
     {
       "topic": "1.2 Fundamental concepts",
       "question": "Which choice BEST describes 'implicit trust zones' in a Zero Trust model?",
-      "answer": "Areas where traffic is trusted once it passes the enforcement point",
+      "answer": "Areas where traffic is trusted after the enforcement point",
       "why": "Zero Trust tries to keep these zones as small as possible.",
       "wrong": [
         {
-          "answer": "Every device on the internal LAN",
+          "answer": "Every device that sits on the internal LAN",
           "why": "Trusting the whole LAN is the old perimeter model that Zero Trust rejects."
         },
         {
-          "answer": "Areas encrypted with TLS",
+          "answer": "Areas where all traffic is encrypted with TLS",
           "why": "Encryption doesn't create trust zones."
         },
         {
-          "answer": "The DMZ",
+          "answer": "The screened subnet, also called the DMZ",
           "why": "The DMZ is a perimeter-model idea, not the Zero Trust term."
         }
       ],
@@ -297,19 +297,19 @@
     {
       "topic": "1.2 Fundamental concepts",
       "question": "A honeyfile named 'passwords.xlsx' is opened. What is the PRIMARY value of this alert?",
-      "answer": "It reliably signals unauthorized activity, because no legitimate user needs that file",
+      "answer": "Any access is suspicious, since nobody has a reason to open it",
       "why": "Deception files have no business use, so any access is suspicious.",
       "wrong": [
         {
-          "answer": "It blocks the attacker from reading real data",
+          "answer": "It blocks the attacker from reading any real data on the server",
           "why": "A honeyfile only alerts. It doesn't block anything."
         },
         {
-          "answer": "It encrypts the attacker's session",
+          "answer": "It encrypts the attacker's session so it can't be read later",
           "why": "Deception tools don't encrypt anything."
         },
         {
-          "answer": "It satisfies compliance logging requirements",
+          "answer": "It satisfies compliance logging requirements for file access",
           "why": "That isn't what it's for. It's an early warning trap."
         }
       ],
@@ -318,19 +318,19 @@
     {
       "topic": "1.2 Fundamental concepts",
       "question": "During a gap analysis, a company finds that it meets 60% of the controls in the framework it chose. What should come NEXT?",
-      "answer": "Prioritize the missing controls and build a plan to close them",
+      "answer": "Prioritize the gaps and plan how to close them",
       "why": "A gap analysis is useful because it feeds a remediation plan.",
       "wrong": [
         {
-          "answer": "Buy a new firewall",
+          "answer": "Buy a new firewall to cover the missing controls",
           "why": "Jumping to a product skips prioritizing the gaps."
         },
         {
-          "answer": "Repeat the gap analysis right away",
+          "answer": "Repeat the gap analysis right away to confirm the result",
           "why": "Repeating it without changes would give the same result."
         },
         {
-          "answer": "Accept all remaining risk",
+          "answer": "Accept all remaining risk and close the project",
           "why": "Accepting everything isn't a decision based on the gaps found."
         }
       ],
@@ -381,19 +381,19 @@
     {
       "topic": "1.2 Fundamental concepts",
       "question": "Which is the BEST example of a honeytoken?",
-      "answer": "A fake AWS key planted in a code repository that triggers an alert when used",
+      "answer": "A fake AWS key planted in a repo that alerts when used",
       "why": "A honeytoken is fake data whose only purpose is to set off an alert when someone uses it.",
       "wrong": [
         {
-          "answer": "A whole fake network of servers",
+          "answer": "A whole fake network of servers set up to attract attackers",
           "why": "That is a honeynet."
         },
         {
-          "answer": "A single fake server",
+          "answer": "A single fake server that logs every connection attempt",
           "why": "That is a honeypot."
         },
         {
-          "answer": "An IDS signature",
+          "answer": "An IDS signature that matches known attack traffic",
           "why": "An IDS signature is a detection rule, not bait."
         }
       ],
@@ -423,19 +423,19 @@
     {
       "topic": "1.3 Change management",
       "question": "Ransomware is actively spreading through an unpatched VPN appliance at 9 p.m. The CAB meets Thursday. What is the BEST course of action?",
-      "answer": "Use the emergency change process now, then document it and have the CAB review it afterward",
+      "answer": "Use the emergency change process, then document it and have the CAB review it",
       "why": "Emergency changes skip the wait, not the record-keeping or the after-the-fact review.",
       "wrong": [
         {
-          "answer": "Wait for Thursday's CAB so the change is properly approved",
+          "answer": "Wait for Thursday's CAB meeting so the change is formally approved",
           "why": "Waiting lets an active attack keep spreading. Emergency procedures exist for this."
         },
         {
-          "answer": "Patch it now and skip documentation, since it's an emergency",
+          "answer": "Patch it now and skip the paperwork because it is an emergency",
           "why": "Undocumented changes break audit trails and future troubleshooting."
         },
         {
-          "answer": "Test the patch in staging for a week first",
+          "answer": "Test the patch in staging for a week before touching production",
           "why": "Testing is good, but a week of exposure during active exploitation is worse."
         }
       ],
@@ -448,15 +448,15 @@
       "why": "Impact analysis predicts what the change could break.",
       "wrong": [
         {
-          "answer": "Steps to reinstall the previous library version",
+          "answer": "Steps to reinstall the previous library version if the update fails",
           "why": "That is the backout (rollback) plan."
         },
         {
-          "answer": "The approved Saturday 2–4 a.m. window",
+          "answer": "The approved Saturday 2–4 a.m. window for the change",
           "why": "That is the maintenance window."
         },
         {
-          "answer": "The name of the engineer running the change",
+          "answer": "The name and phone number of the engineer running the change",
           "why": "That's the implementer, not an impact."
         }
       ],
@@ -465,19 +465,19 @@
     {
       "topic": "1.3 Change management",
       "question": "An approved change adds a new server, and next day a monitoring tool flags it as an unknown asset and a firewall blocks its traffic. What step was MOST likely skipped?",
-      "answer": "Updating the asset inventory, allow lists and related documentation",
+      "answer": "Updating the asset inventory, allow lists and documentation",
       "why": "Changes ripple into inventories, ACLs and diagrams.",
       "wrong": [
         {
-          "answer": "Getting CAB approval",
+          "answer": "Getting approval from the change advisory board beforehand",
           "why": "The scenario says it was approved."
         },
         {
-          "answer": "Scheduling a maintenance window",
+          "answer": "Scheduling the work inside an agreed maintenance window",
           "why": "Timing wasn't the problem. Missing updates were."
         },
         {
-          "answer": "Writing a backout plan",
+          "answer": "Writing a backout plan in case the change failed",
           "why": "A backout plan wouldn't stop the alerts or the blocking."
         }
       ],
@@ -486,19 +486,19 @@
     {
       "topic": "1.3 Change management",
       "question": "A web service hasn't been restarted in 3 years. A change requires restarting it. What is the GREATEST technical risk?",
-      "answer": "The service may not start cleanly because of untested startup dependencies",
+      "answer": "Hidden startup dependencies may keep it from starting cleanly",
       "why": "Long-running systems hide startup problems until they restart.",
       "wrong": [
         {
-          "answer": "The change ticket will be rejected",
+          "answer": "The change ticket will be rejected because the uptime record is too long",
           "why": "Paperwork isn't the technical risk."
         },
         {
-          "answer": "The CAB will require version control",
+          "answer": "The CAB will require version control before any restart is allowed",
           "why": "That's process, not a technical risk."
         },
         {
-          "answer": "The restart will raise the CVSS score",
+          "answer": "The restart will raise the CVSS score of the whole server",
           "why": "A restart doesn't change vulnerability scores."
         }
       ],
@@ -507,19 +507,19 @@
     {
       "topic": "1.3 Change management",
       "question": "Who should normally APPROVE a standard, non-emergency production change?",
-      "answer": "The change advisory board (CAB) or delegated approver",
+      "answer": "The change advisory board (CAB) or its delegate",
       "why": "Approval is separate from the person requesting or doing the work.",
       "wrong": [
         {
-          "answer": "The engineer who wrote the change",
+          "answer": "The engineer who wrote the change, after a quick self-review",
           "why": "Approving your own change defeats separation of duties."
         },
         {
-          "answer": "The system owner alone, with no review",
+          "answer": "The system owner alone, with no other review",
           "why": "Owners are stakeholders, but formal approval usually goes through the CAB."
         },
         {
-          "answer": "The vendor whose software is being updated",
+          "answer": "The vendor whose software is being updated in the change",
           "why": "Vendors don't approve changes in your environment."
         }
       ],
@@ -532,15 +532,15 @@
       "why": "Old apps often have hidden dependencies that make changes risky.",
       "wrong": [
         {
-          "answer": "Maintenance windows",
+          "answer": "Maintenance windows and scheduled downtime",
           "why": "The issue is hidden dependencies, not timing."
         },
         {
-          "answer": "Version control",
+          "answer": "Version control for configuration files",
           "why": "Version control helps track changes but isn't the core issue here."
         },
         {
-          "answer": "Stakeholder sign-off",
+          "answer": "Stakeholder sign-off before the change",
           "why": "Sign-off won't reveal an undocumented integration."
         }
       ],
@@ -553,15 +553,15 @@
       "why": "Only the approved change should be made.",
       "wrong": [
         {
-          "answer": "The admin should have used a maintenance window",
+          "answer": "The admin should have scheduled a maintenance window first",
           "why": "Timing isn't the issue."
         },
         {
-          "answer": "The rules should have been in version control",
+          "answer": "The rules should have been tracked in version control",
           "why": "That would help, but the core problem is going outside scope."
         },
         {
-          "answer": "The backout plan was too detailed",
+          "answer": "The backout plan was far too detailed for this change",
           "why": "Detail isn't the problem."
         }
       ],
@@ -570,19 +570,19 @@
     {
       "topic": "1.3 Change management",
       "question": "Which BEST explains why change management is a SECURITY process, not just an IT process?",
-      "answer": "Uncontrolled changes create vulnerabilities and remove accountability",
+      "answer": "Uncontrolled changes create weaknesses nobody is accountable for",
       "why": "Security depends on knowing and approving what changes.",
       "wrong": [
         {
-          "answer": "It speeds up deployments",
+          "answer": "It speeds up deployments by removing approval steps",
           "why": "It usually slows them on purpose."
         },
         {
-          "answer": "It replaces vulnerability scanning",
+          "answer": "It replaces the need for vulnerability scanning entirely",
           "why": "It complements scanning."
         },
         {
-          "answer": "It's only required by PCI DSS",
+          "answer": "It is only required by PCI DSS and no other framework",
           "why": "Many frameworks require it."
         }
       ],
@@ -591,19 +591,19 @@
     {
       "topic": "1.3 Change management",
       "question": "A rollback was needed, but the team discovered the previous configuration was never saved. Which practice would have prevented this?",
-      "answer": "Version control and backups of configurations before changes",
+      "answer": "Backing up the old configuration before the change",
       "why": "You need a known-good copy to roll back to.",
       "wrong": [
         {
-          "answer": "More CAB members",
+          "answer": "Adding more members to the change advisory board",
           "why": "More approvers wouldn't save the config."
         },
         {
-          "answer": "A longer maintenance window",
+          "answer": "Booking a longer maintenance window for every change",
           "why": "More time doesn't recreate a lost config."
         },
         {
-          "answer": "Impact analysis",
+          "answer": "Writing a more detailed impact analysis first",
           "why": "Impact analysis predicts effects. It doesn't save configurations."
         }
       ],
@@ -612,19 +612,19 @@
     {
       "topic": "1.3 Change management",
       "question": "A change requires an application restart, which will log off 200 active users. What should the change plan include?",
-      "answer": "A maintenance window and communication to affected stakeholders",
+      "answer": "A maintenance window and notice to affected users",
       "why": "Schedule downtime and tell the people affected.",
       "wrong": [
         {
-          "answer": "Nothing, since restarts are routine",
+          "answer": "Nothing extra, since restarts are routine and quick",
           "why": "Downtime affects users and should be planned."
         },
         {
-          "answer": "An emergency change request",
+          "answer": "An emergency change request to skip the approval wait",
           "why": "This isn't an emergency."
         },
         {
-          "answer": "A legal hold",
+          "answer": "A legal hold on all data in the application",
           "why": "Legal holds are for preserving evidence."
         }
       ],
@@ -675,19 +675,19 @@
     {
       "topic": "1.4 Cryptography, part 1",
       "question": "A company encrypts a 2 TB backup. Which approach is MOST efficient?",
-      "answer": "Encrypt the data with AES and protect the AES key with RSA",
+      "answer": "Encrypt it with AES and protect the AES key with RSA",
       "why": "Symmetric is fast for bulk data, and asymmetric is good for exchanging the key. Together this is hybrid encryption.",
       "wrong": [
         {
-          "answer": "Encrypt the whole backup with RSA",
+          "answer": "Encrypt the whole backup directly with RSA",
           "why": "Asymmetric encryption is far too slow for terabytes."
         },
         {
-          "answer": "Hash the backup with SHA-256",
+          "answer": "Hash the backup with SHA-256 and store the hash only",
           "why": "Hashing can't be reversed, so the backup couldn't be restored."
         },
         {
-          "answer": "Encode it with Base64",
+          "answer": "Encode the backup with Base64 before storing it",
           "why": "Encoding isn't encryption. Anyone can decode it."
         }
       ],
@@ -700,15 +700,15 @@
       "why": "If two inputs share a hash, a forged file could pass as the original.",
       "wrong": [
         {
-          "answer": "Salting. It strengthens passwords.",
+          "answer": "Salting. It strengthens stored passwords.",
           "why": "Salting adds random data. A collision is an unwanted match."
         },
         {
-          "answer": "Key stretching. It slows attacks.",
+          "answer": "Key stretching. It slows down guessing attacks.",
           "why": "That's unrelated to two files matching."
         },
         {
-          "answer": "A downgrade attack. It weakens TLS.",
+          "answer": "A downgrade attack. It weakens the TLS version used.",
           "why": "A downgrade forces weaker protocols. It isn't a hash match."
         }
       ],
@@ -742,15 +742,15 @@
       "why": "Repeating the hash many times makes brute-force attacks expensive.",
       "wrong": [
         {
-          "answer": "Salting. It prevents rainbow tables.",
+          "answer": "Salting. It stops rainbow table attacks.",
           "why": "Iterations are stretching. Salting is a separate random value."
         },
         {
-          "answer": "Key escrow. It backs up the key.",
+          "answer": "Key escrow. It keeps a backup copy of the key.",
           "why": "Escrow stores keys. It doesn't repeat hashing."
         },
         {
-          "answer": "Peppering. It adds a secret value.",
+          "answer": "Peppering. It adds a secret value to the input.",
           "why": "A pepper is a secret added to the input, not repeated iterations."
         }
       ],
@@ -780,19 +780,19 @@
     {
       "topic": "1.4 Cryptography, part 1",
       "question": "ECC is often chosen for mobile and IoT devices instead of RSA because it:",
-      "answer": "Gives similar strength with much smaller keys, which saves power and CPU",
+      "answer": "Gives similar strength with much smaller keys",
       "why": "Small keys mean less processing.",
       "wrong": [
         {
-          "answer": "Is symmetric",
+          "answer": "Is a symmetric algorithm, so it needs no key exchange",
           "why": "ECC is asymmetric."
         },
         {
-          "answer": "Needs no key at all",
+          "answer": "Needs no key at all, so it uses less power",
           "why": "All encryption needs keys."
         },
         {
-          "answer": "Is a hashing algorithm",
+          "answer": "Is a hashing algorithm that produces tiny outputs",
           "why": "ECC is asymmetric encryption, not a hash."
         }
       ],
@@ -826,15 +826,15 @@
       "why": "Each one is in its correct family.",
       "wrong": [
         {
-          "answer": "AES: asymmetric. RSA: symmetric.",
+          "answer": "AES: asymmetric. RSA: symmetric. SHA-256: hash.",
           "why": "These are swapped."
         },
         {
-          "answer": "SHA-256: symmetric encryption",
+          "answer": "AES: hash. RSA: symmetric. SHA-256: asymmetric.",
           "why": "SHA-256 is a hash, not encryption."
         },
         {
-          "answer": "RSA: hash",
+          "answer": "AES: symmetric. RSA: hash. SHA-256: asymmetric.",
           "why": "RSA is asymmetric encryption."
         }
       ],
@@ -847,15 +847,15 @@
       "why": "Revocation tells everyone to stop trusting it before it expires.",
       "wrong": [
         {
-          "answer": "Wait for it to expire",
+          "answer": "Wait for it to expire naturally in a few months",
           "why": "Attackers could use the leaked key until then."
         },
         {
-          "answer": "Reissue it with the same key",
+          "answer": "Reissue the certificate with the same private key",
           "why": "The key is the part that was compromised."
         },
         {
-          "answer": "Delete the root CA",
+          "answer": "Delete the root CA certificate from every device",
           "why": "That would break trust for everyone, far too broadly."
         }
       ],
@@ -864,19 +864,19 @@
     {
       "topic": "1.4 Cryptography, part 2",
       "question": "OCSP stapling improves on plain OCSP because:",
-      "answer": "The server attaches a signed revocation status, so the client doesn't have to ask the CA",
+      "answer": "The server attaches a signed revocation status itself",
       "why": "It's faster, more private and less load on the CA.",
       "wrong": [
         {
-          "answer": "It removes the need for certificates",
+          "answer": "The client no longer needs any certificate to connect",
           "why": "Certificates are still needed."
         },
         {
-          "answer": "It encrypts the CRL",
+          "answer": "It encrypts the whole CRL so nobody else can read it",
           "why": "It isn't about encrypting the CRL."
         },
         {
-          "answer": "It makes certificates last forever",
+          "answer": "It makes certificates stay valid for much longer",
           "why": "Validity periods don't change."
         }
       ],
@@ -889,15 +889,15 @@
       "why": "Subject Alternative Names list exactly the hosts you want.",
       "wrong": [
         {
-          "answer": "A wildcard *.example.com",
+          "answer": "A wildcard certificate for *.example.com",
           "why": "That covers every subdomain, which is broader than wanted."
         },
         {
-          "answer": "A self-signed certificate",
+          "answer": "A self-signed certificate made by the admin",
           "why": "Browsers won't trust it publicly."
         },
         {
-          "answer": "Three root certificates",
+          "answer": "Three separate root certificates, one per host",
           "why": "Root certificates belong to CAs, not individual sites."
         }
       ],
@@ -948,19 +948,19 @@
     {
       "topic": "1.4 Cryptography, part 2",
       "question": "Which is TRUE about tokenization compared with encryption?",
-      "answer": "A token has no mathematical link to the original data. The real value sits in a separate vault.",
+      "answer": "A token has no mathematical link to the original data",
       "why": "That's why tokens can't be reversed by math.",
       "wrong": [
         {
-          "answer": "Tokens are decrypted with a key",
+          "answer": "Tokens are decrypted using a secret key held by the vendor",
           "why": "There is no key. You look the value up in the vault."
         },
         {
-          "answer": "Tokenization is a type of hashing",
+          "answer": "Tokenization is simply a stronger type of hashing",
           "why": "It's a substitution, not a hash."
         },
         {
-          "answer": "Tokens are always longer than the data",
+          "answer": "Tokens are always longer than the data they replace",
           "why": "Length doesn't matter."
         }
       ],
@@ -969,19 +969,19 @@
     {
       "topic": "1.4 Cryptography, part 2",
       "question": "Data masking is BEST used when:",
-      "answer": "Support staff need to see only the last 4 digits of a card number",
+      "answer": "Support staff need to see only the last 4 card digits",
       "why": "Masking hides part of the data from view.",
       "wrong": [
         {
-          "answer": "Data must be sent securely over the internet",
+          "answer": "Data must be sent securely across the internet",
           "why": "That calls for encryption (TLS)."
         },
         {
-          "answer": "Passwords must be stored",
+          "answer": "Passwords must be stored so they can't be read back",
           "why": "That calls for hashing with a salt."
         },
         {
-          "answer": "You need non-repudiation",
+          "answer": "A sender must not be able to deny sending a message",
           "why": "That calls for digital signatures."
         }
       ],
@@ -990,19 +990,19 @@
     {
       "topic": "1.4 Cryptography, part 2",
       "question": "A blockchain stays tamper-evident MAINLY because:",
-      "answer": "Each block contains the hash of the previous block",
+      "answer": "Each block holds the hash of the previous block",
       "why": "Changing one block breaks every link after it.",
       "wrong": [
         {
-          "answer": "Every block is encrypted with AES",
+          "answer": "Every block is encrypted with its own AES key",
           "why": "Blockchains are usually public, not encrypted."
         },
         {
-          "answer": "A single CA signs it",
+          "answer": "A single central CA signs the whole chain",
           "why": "Blockchains are decentralized."
         },
         {
-          "answer": "Each block is signed by a central CA",
+          "answer": "A trusted central bank approves every new block",
           "why": "Blockchains are decentralized and don't depend on a CA."
         }
       ],
@@ -1015,15 +1015,15 @@
       "why": "No public trust is needed, so it's cheap and fine.",
       "wrong": [
         {
-          "answer": "An EV certificate from a public CA",
+          "answer": "An extended validation certificate from a public CA",
           "why": "That's expensive and unnecessary for a lab."
         },
         {
-          "answer": "No encryption at all",
+          "answer": "No encryption at all, since the lab is private",
           "why": "It's still better to encrypt."
         },
         {
-          "answer": "A revoked certificate",
+          "answer": "A certificate that has already been revoked",
           "why": "It wouldn't be trusted."
         }
       ],
@@ -1032,19 +1032,19 @@
     {
       "topic": "1.4 Cryptography, part 2",
       "question": "Key escrow is used so that:",
-      "answer": "A trusted third party can recover encryption keys when needed",
+      "answer": "A trusted third party can recover encryption keys",
       "why": "For example, when an employee leaves and their data must be accessed.",
       "wrong": [
         {
-          "answer": "Keys are deleted after use",
+          "answer": "Keys are deleted automatically after each use",
           "why": "That's the opposite of escrow."
         },
         {
-          "answer": "Certificates are revoked faster",
+          "answer": "Certificates are revoked more quickly",
           "why": "That's handled by CRL/OCSP."
         },
         {
-          "answer": "Certificates can be revoked",
+          "answer": "Certificates can be revoked by users themselves",
           "why": "Revocation is CRL/OCSP, not escrow."
         }
       ],
@@ -1095,19 +1095,19 @@
     {
       "topic": "2.1–2.2 Threat actors & vectors",
       "question": "A marketing team pays for an unapproved cloud file-sharing app. What is the PRIMARY risk?",
-      "answer": "Shadow IT stores company data outside security's oversight",
+      "answer": "Shadow IT puts company data outside security's oversight",
       "why": "Security can't protect what it doesn't know about.",
       "wrong": [
         {
-          "answer": "The app is a nation-state tool",
+          "answer": "The app is a tool built by a nation-state",
           "why": "There's no evidence of that."
         },
         {
-          "answer": "It is a watering hole attack",
+          "answer": "It is a watering hole attack on the marketing team",
           "why": "A watering hole is when an attacker infects a site targets visit. That's different."
         },
         {
-          "answer": "It is typosquatting",
+          "answer": "It is typosquatting of a legitimate file service",
           "why": "Typosquatting means fake look-alike domains."
         }
       ],
@@ -1137,19 +1137,19 @@
     {
       "topic": "2.1–2.2 Threat actors & vectors",
       "question": "An attacker texts an employee pretending to be IT, asking them to approve an MFA prompt. What is this called?",
-      "answer": "Smishing combined with MFA fatigue/pretexting",
+      "answer": "Smishing combined with MFA fatigue",
       "why": "SMS phishing plus a fake story to get the push approved.",
       "wrong": [
         {
-          "answer": "Vishing",
+          "answer": "Vishing, a phone-call version of phishing",
           "why": "Vishing uses voice calls."
         },
         {
-          "answer": "Whaling",
+          "answer": "Whaling aimed at senior executives",
           "why": "Whaling targets executives specifically."
         },
         {
-          "answer": "Pharming",
+          "answer": "Pharming that redirects users to fake sites",
           "why": "Pharming redirects DNS or host lookups."
         }
       ],
@@ -1162,15 +1162,15 @@
       "why": "The attack came in through a trusted vendor.",
       "wrong": [
         {
-          "answer": "Removable media",
+          "answer": "Removable media left in the car park",
           "why": "No USB devices are involved."
         },
         {
-          "answer": "Default credentials",
+          "answer": "Default credentials on an exposed device",
           "why": "Nothing in the scenario mentions default passwords."
         },
         {
-          "answer": "Open service ports",
+          "answer": "Open service ports on an internet server",
           "why": "The update was pulled through a trusted channel."
         }
       ],
@@ -1183,15 +1183,15 @@
       "why": "Pairing flaws and discoverable devices create risk.",
       "wrong": [
         {
-          "answer": "Unsecure wired network",
+          "answer": "Unsecure wired network connections",
           "why": "Bluetooth is wireless."
         },
         {
-          "answer": "Image-based",
+          "answer": "Image-based malware in documents",
           "why": "That means malicious image files."
         },
         {
-          "answer": "Voice call",
+          "answer": "Voice call phishing (vishing)",
           "why": "That's vishing."
         }
       ],
@@ -1204,15 +1204,15 @@
       "why": "That fits a hacktivist.",
       "wrong": [
         {
-          "answer": "Financial gain",
+          "answer": "Financial gain from selling stolen data",
           "why": "Defacement doesn't make money."
         },
         {
-          "answer": "Espionage",
+          "answer": "Espionage for a foreign government",
           "why": "Spying is quiet. Defacement is loud."
         },
         {
-          "answer": "Blackmail",
+          "answer": "Blackmail of the site's owners",
           "why": "No one is being extorted."
         }
       ],
@@ -1246,15 +1246,15 @@
       "why": "It's a look-alike domain posing as a real brand.",
       "wrong": [
         {
-          "answer": "Watering hole",
+          "answer": "A watering hole attack on a legitimate site",
           "why": "No real site was compromised."
         },
         {
-          "answer": "Business email compromise",
+          "answer": "Business email compromise of a real mailbox",
           "why": "No real mailbox was taken over."
         },
         {
-          "answer": "Pretexting",
+          "answer": "Pretexting with a made-up phone story",
           "why": "Pretexting is a made-up story. The fake domain is the main element here."
         }
       ],
@@ -1267,15 +1267,15 @@
       "why": "Time-of-check to time-of-use: the condition changed between the check and the use.",
       "wrong": [
         {
-          "answer": "Buffer overflow",
+          "answer": "Buffer overflow in the file handler",
           "why": "Nothing is writing past memory bounds."
         },
         {
-          "answer": "SQL injection",
+          "answer": "SQL injection into the file database",
           "why": "No database query is involved."
         },
         {
-          "answer": "Memory leak",
+          "answer": "Memory leak caused by unclosed files",
           "why": "Memory isn't being lost."
         }
       ],
@@ -1288,15 +1288,15 @@
       "why": "They keep user input as data, never as code.",
       "wrong": [
         {
-          "answer": "A stronger password policy",
+          "answer": "A stronger password policy for all users",
           "why": "The flaw is in the query, not the passwords."
         },
         {
-          "answer": "Disabling HTTPS",
+          "answer": "Disabling HTTPS on the login page",
           "why": "That makes things worse and doesn't affect SQLi."
         },
         {
-          "answer": "Adding a CAPTCHA",
+          "answer": "Adding a CAPTCHA to the login form",
           "why": "It doesn't stop injection."
         }
       ],
@@ -1309,15 +1309,15 @@
       "why": "The script is saved on the server and served to everyone.",
       "wrong": [
         {
-          "answer": "Reflected XSS",
+          "answer": "Reflected XSS from a malicious link",
           "why": "Reflected XSS bounces off a single request, like a link."
         },
         {
-          "answer": "CSRF",
+          "answer": "CSRF using the visitor's session",
           "why": "CSRF tricks a logged-in user's browser into sending a request. It doesn't inject script."
         },
         {
-          "answer": "SQL injection",
+          "answer": "SQL injection through the comment form",
           "why": "No database command was injected."
         }
       ],
@@ -1351,15 +1351,15 @@
       "why": "Apps from unvetted sources may contain malware.",
       "wrong": [
         {
-          "answer": "Jailbreaking. It removes OS restrictions.",
+          "answer": "Jailbreaking. It removes the OS restrictions on the phone.",
           "why": "Jailbreaking changes the OS itself. Sideloading is installing an app."
         },
         {
-          "answer": "Rooting. It gives admin access.",
+          "answer": "Rooting. It gives admin access on Android devices.",
           "why": "That's the Android version of jailbreaking."
         },
         {
-          "answer": "Bluejacking. It sends unsolicited messages.",
+          "answer": "Bluejacking. It sends unsolicited Bluetooth messages.",
           "why": "That's a Bluetooth trick."
         }
       ],
@@ -1372,15 +1372,15 @@
       "why": "No patches means risk keeps growing.",
       "wrong": [
         {
-          "answer": "Zero-day",
+          "answer": "Zero-day exposure, because the flaw is brand new",
           "why": "A zero-day has no patch yet. EOL will never get one."
         },
         {
-          "answer": "Misconfiguration",
+          "answer": "Misconfiguration of the router's default settings",
           "why": "The setup isn't the issue."
         },
         {
-          "answer": "Firmware is current",
+          "answer": "Firmware is current, so the risk is low",
           "why": "The opposite is true."
         }
       ],
@@ -1456,15 +1456,15 @@
       "why": "The risk comes from code they didn't write.",
       "wrong": [
         {
-          "answer": "Physical",
+          "answer": "Physical, because the library runs on servers",
           "why": "It has nothing to do with physical security."
         },
         {
-          "answer": "Cryptographic",
+          "answer": "Cryptographic, because libraries often handle keys",
           "why": "Not necessarily. The scenario doesn't say."
         },
         {
-          "answer": "Social engineering",
+          "answer": "Social engineering of the library's developers",
           "why": "No people are being tricked."
         }
       ],
@@ -1477,15 +1477,15 @@
       "why": "Containment stops the spread before anything else.",
       "wrong": [
         {
-          "answer": "Pay the ransom",
+          "answer": "Pay the ransom to get the files back quickly",
           "why": "Paying doesn't guarantee recovery and funds criminals."
         },
         {
-          "answer": "Wipe every server right away",
+          "answer": "Wipe every server right away and restore from scratch",
           "why": "That destroys evidence and may not be necessary."
         },
         {
-          "answer": "Email all staff asking who clicked",
+          "answer": "Email all staff to ask who clicked the link",
           "why": "That's slow and doesn't stop the spread."
         }
       ],
@@ -1557,19 +1557,19 @@
     {
       "topic": "2.4 Malicious activity, part 1",
       "question": "Malware runs only in memory, using PowerShell, and leaves no files on disk. What is this called?",
-      "answer": "Fileless malware",
+      "answer": "Fileless malware that runs in memory",
       "why": "It lives in memory and uses built-in tools.",
       "wrong": [
         {
-          "answer": "A trojan",
+          "answer": "A trojan hidden in a legitimate download",
           "why": "A trojan arrives disguised as a file."
         },
         {
-          "answer": "A virus",
+          "answer": "A virus that infects executable files",
           "why": "Viruses infect files."
         },
         {
-          "answer": "A logic bomb",
+          "answer": "A logic bomb that waits for a date",
           "why": "A logic bomb waits for a trigger."
         }
       ],
@@ -1599,19 +1599,19 @@
     {
       "topic": "2.4 Malicious activity, part 1",
       "question": "An attacker tries 'Winter2026!' against 5,000 accounts once each to avoid lockouts. What is this?",
-      "answer": "Password spraying",
+      "answer": "Password spraying across many accounts",
       "why": "A few common passwords tried across many accounts slips under lockout limits.",
       "wrong": [
         {
-          "answer": "Brute force",
+          "answer": "Brute force against a single account",
           "why": "That would hammer one account."
         },
         {
-          "answer": "Rainbow table",
+          "answer": "A rainbow table attack on stolen hashes",
           "why": "That cracks stolen hashes offline."
         },
         {
-          "answer": "Pass the hash",
+          "answer": "Pass the hash using a stolen value",
           "why": "That reuses a hash, not a guessed password."
         }
       ],
@@ -1662,19 +1662,19 @@
     {
       "topic": "2.4 Malicious activity, part 1",
       "question": "A free game app also secretly records keystrokes and sends them out. What is it BEST described as?",
-      "answer": "A trojan carrying a keylogger",
+      "answer": "A trojan that carries a keylogger",
       "why": "It looks legitimate but is malicious inside.",
       "wrong": [
         {
-          "answer": "A worm",
+          "answer": "A worm that spreads to other devices on its own",
           "why": "It doesn't spread itself."
         },
         {
-          "answer": "A logic bomb",
+          "answer": "A logic bomb waiting for a trigger date",
           "why": "There's no trigger condition."
         },
         {
-          "answer": "Adware",
+          "answer": "Adware that shows pop-up ads to the user",
           "why": "Its goal is stealing keystrokes, not showing ads."
         }
       ],
@@ -1683,19 +1683,19 @@
     {
       "topic": "2.4 Malicious activity, part 2",
       "question": "A URL contains ../../../../etc/passwd. What attack is MOST likely?",
-      "answer": "Directory traversal",
+      "answer": "A directory traversal attack",
       "why": "The ../ sequences climb out of the web folder.",
       "wrong": [
         {
-          "answer": "SQL injection",
+          "answer": "A SQL injection against the login form",
           "why": "There's no SQL syntax."
         },
         {
-          "answer": "XSS",
+          "answer": "A cross-site scripting (XSS) attack",
           "why": "There's no script."
         },
         {
-          "answer": "Replay",
+          "answer": "A replay of a captured session token",
           "why": "Nothing was captured and resent."
         }
       ],
@@ -1750,15 +1750,15 @@
       "why": "It abuses the user's existing session to send forged requests.",
       "wrong": [
         {
-          "answer": "Stored XSS",
+          "answer": "Stored XSS saved in the bank's website",
           "why": "No script was stored."
         },
         {
-          "answer": "SQLi",
+          "answer": "SQL injection into the bank's database",
           "why": "No database injection happened."
         },
         {
-          "answer": "Directory traversal",
+          "answer": "Directory traversal on the bank's server",
           "why": "No file paths are involved."
         }
       ],
@@ -1767,19 +1767,19 @@
     {
       "topic": "2.4 Malicious activity, part 2",
       "question": "Logs show a normal user account suddenly added to Domain Admins. What does this indicate?",
-      "answer": "Privilege escalation",
+      "answer": "Privilege escalation on that account",
       "why": "The account gained higher rights than it should have.",
       "wrong": [
         {
-          "answer": "Lateral movement",
+          "answer": "Lateral movement to other servers",
           "why": "Lateral movement means moving to other systems, not gaining rights."
         },
         {
-          "answer": "Data exfiltration",
+          "answer": "Data exfiltration to an outside host",
           "why": "No data is leaving."
         },
         {
-          "answer": "Account lockout",
+          "answer": "An account lockout after failed logins",
           "why": "The account is active, not locked."
         }
       ],
@@ -1809,19 +1809,19 @@
     {
       "topic": "2.4 Malicious activity, part 2",
       "question": "An attacker on the same Wi-Fi intercepts and changes traffic between a user and a website. What is this?",
-      "answer": "On-path (man-in-the-middle) attack",
+      "answer": "An on-path (man-in-the-middle) attack",
       "why": "They sit between the two sides.",
       "wrong": [
         {
-          "answer": "Replay attack",
+          "answer": "A replay attack using old captured data",
           "why": "Replay resends later. This is live interception."
         },
         {
-          "answer": "DDoS",
+          "answer": "A DDoS attack that floods the website",
           "why": "No flood is involved."
         },
         {
-          "answer": "Watering hole",
+          "answer": "A watering hole attack on the website",
           "why": "No site was compromised."
         }
       ],
@@ -1830,19 +1830,19 @@
     {
       "topic": "2.4 Malicious activity, part 2",
       "question": "DNS records are changed so customers visiting the real bank domain land on a fake site. What is this?",
-      "answer": "DNS poisoning/pharming",
+      "answer": "DNS poisoning (also called pharming)",
       "why": "The lookup itself is corrupted.",
       "wrong": [
         {
-          "answer": "Typosquatting",
+          "answer": "Typosquatting on a look-alike domain",
           "why": "The user typed the correct domain."
         },
         {
-          "answer": "Phishing email",
+          "answer": "A phishing email sent to customers",
           "why": "No email is involved."
         },
         {
-          "answer": "ARP poisoning",
+          "answer": "ARP poisoning on the local network",
           "why": "ARP works on the local network, not DNS."
         }
       ],
@@ -1851,19 +1851,19 @@
     {
       "topic": "2.4 Malicious activity, part 2",
       "question": "A web server gets millions of requests from thousands of IoT devices. What is this, and what is a BEST mitigation?",
-      "answer": "Botnet DDoS. Use upstream DDoS protection or a CDN.",
+      "answer": "Botnet DDoS. Use upstream DDoS protection.",
       "why": "Only large-scale filtering can absorb a flood that big.",
       "wrong": [
         {
-          "answer": "Brute force. Lock out accounts.",
+          "answer": "Brute force. Lock out accounts after failed tries.",
           "why": "No logins are involved."
         },
         {
-          "answer": "Worm. Patch.",
+          "answer": "Worm. Patch every server on the network.",
           "why": "This is traffic volume, not infection."
         },
         {
-          "answer": "Replay. Add nonces.",
+          "answer": "Replay. Add nonces to every request.",
           "why": "No captured traffic is being resent."
         }
       ],
@@ -1876,15 +1876,15 @@
       "why": "Gaps in logs are an indicator of compromise.",
       "wrong": [
         {
-          "answer": "Normal behavior",
+          "answer": "Normal behavior for a busy server overnight",
           "why": "Logs shouldn't disappear."
         },
         {
-          "answer": "Better security",
+          "answer": "Better security because less data is stored",
           "why": "Missing logs mean worse visibility."
         },
         {
-          "answer": "A finished backup",
+          "answer": "A finished backup job that cleared old logs",
           "why": "Backups don't remove logs."
         }
       ],
@@ -1939,15 +1939,15 @@
       "why": "Reduce the attack surface.",
       "wrong": [
         {
-          "answer": "Change their default ports",
+          "answer": "Change their default ports to unusual numbers",
           "why": "Changing ports is obscurity, not hardening."
         },
         {
-          "answer": "Put a WAF in front of the server",
+          "answer": "Put a WAF in front of the whole server",
           "why": "A WAF only protects web traffic, not Telnet or FTP."
         },
         {
-          "answer": "Add the server to the SIEM",
+          "answer": "Add the server to the SIEM for monitoring",
           "why": "Monitoring is good but doesn't remove the exposure."
         }
       ],
@@ -1956,19 +1956,19 @@
     {
       "topic": "2.5 Mitigation techniques",
       "question": "An admin reads email while logged in with a domain admin account and opens a malicious attachment. Which principle, if followed, would have MOST reduced the impact?",
-      "answer": "Least privilege (separate admin and daily accounts)",
+      "answer": "Least privilege (separate daily account)",
       "why": "Malware would have run with normal user rights.",
       "wrong": [
         {
-          "answer": "Separation of duties",
+          "answer": "Separation of duties between two administrators",
           "why": "That splits tasks between people, not account privilege levels."
         },
         {
-          "answer": "Job rotation",
+          "answer": "Job rotation across the IT team every year",
           "why": "Job rotation helps detect fraud, not limit malware privileges."
         },
         {
-          "answer": "Mandatory vacation",
+          "answer": "Mandatory vacation for all administrators",
           "why": "Same as rotation: fraud detection."
         }
       ],
@@ -1977,7 +1977,7 @@
     {
       "topic": "2.5 Mitigation techniques",
       "question": "A server is being decommissioned. It stored cardholder data. Which step is MOST important?",
-      "answer": "Sanitize or destroy the drives and record a certificate of destruction",
+      "answer": "Destroy or sanitize the drives and record it",
       "why": "Leftover data on old drives is a breach risk.",
       "wrong": [
         {
@@ -1985,11 +1985,11 @@
           "why": "Inventory updates matter, but data must be destroyed first."
         },
         {
-          "answer": "Quick-format the drives",
+          "answer": "Quick-format the drives before sending them out",
           "why": "A quick format leaves data recoverable."
         },
         {
-          "answer": "Disconnect it from the network",
+          "answer": "Disconnect it from the network and power it off",
           "why": "Disconnection doesn't protect data on the drive."
         }
       ],
@@ -1998,19 +1998,19 @@
     {
       "topic": "2.5 Mitigation techniques",
       "question": "Which control BEST stops a malicious USB drive from running malware on a workstation?",
-      "answer": "Endpoint policy that blocks or restricts removable media",
+      "answer": "Endpoint policy that blocks removable media",
       "why": "Stops USB-based execution at the host.",
       "wrong": [
         {
-          "answer": "A network firewall",
+          "answer": "A network firewall between the PC and the internet",
           "why": "USB bypasses the network entirely."
         },
         {
-          "answer": "Network access control (NAC)",
+          "answer": "Network access control (NAC) on the switch ports",
           "why": "NAC controls network admission, not USB ports."
         },
         {
-          "answer": "DNS filtering",
+          "answer": "DNS filtering of known bad domains",
           "why": "Malware on USB can run without any DNS lookup."
         }
       ],
@@ -2023,15 +2023,15 @@
       "why": "It limits the spread by isolating the host.",
       "wrong": [
         {
-          "answer": "Segmentation",
+          "answer": "Segmentation of the network into zones",
           "why": "Segmentation is a static network design, not a dynamic response."
         },
         {
-          "answer": "Quarantine of a single file",
+          "answer": "Quarantine of a single suspicious file",
           "why": "EDR isolated the whole host, not just a file."
         },
         {
-          "answer": "Patching",
+          "answer": "Patching the vulnerable application",
           "why": "No vulnerability was fixed."
         }
       ],
@@ -2040,19 +2040,19 @@
     {
       "topic": "2.5 Mitigation techniques",
       "question": "Server settings slowly drift away from the approved configuration. Which control BEST fixes this?",
-      "answer": "Secure baselines with automated configuration enforcement",
+      "answer": "Secure baselines with automated enforcement",
       "why": "Detects drift and corrects it.",
       "wrong": [
         {
-          "answer": "Annual manual audits",
+          "answer": "Annual manual audits of every server",
           "why": "Too infrequent to stop drift."
         },
         {
-          "answer": "Vulnerability scanning only",
+          "answer": "Vulnerability scanning only, once a month",
           "why": "Scans find weaknesses, not every config change."
         },
         {
-          "answer": "Change advisory board meetings",
+          "answer": "Change advisory board meetings every week",
           "why": "CAB approves changes but doesn't detect drift."
         }
       ],
@@ -2082,7 +2082,7 @@
     {
       "topic": "2.5 Mitigation techniques",
       "question": "Which mitigation BEST fits a medical device that can't be patched or run security software?",
-      "answer": "Isolate it on its own segment and monitor its traffic",
+      "answer": "Isolate it on its own network segment",
       "why": "A compensating control when patching isn't possible.",
       "wrong": [
         {
@@ -2090,11 +2090,11 @@
           "why": "That may break certification and safety."
         },
         {
-          "answer": "Install EDR anyway",
+          "answer": "Install EDR on it anyway and hope it runs",
           "why": "The scenario says it can't run security software."
         },
         {
-          "answer": "Apply a stronger Wi-Fi password",
+          "answer": "Apply a stronger Wi-Fi password to the device",
           "why": "That doesn't address the device's weaknesses."
         }
       ],
@@ -2128,15 +2128,15 @@
       "why": "Identity and data are always the customer's job.",
       "wrong": [
         {
-          "answer": "Patching the mail server OS",
+          "answer": "Patching the operating system of the mail servers",
           "why": "The SaaS provider does that."
         },
         {
-          "answer": "Physical data center security",
+          "answer": "Keeping the physical data center secure",
           "why": "The provider does that."
         },
         {
-          "answer": "Hypervisor updates",
+          "answer": "Applying hypervisor updates on the host",
           "why": "The provider does that."
         }
       ],
@@ -2170,15 +2170,15 @@
       "why": "VMs each have their own kernel, so they're better isolated.",
       "wrong": [
         {
-          "answer": "Containers are always more secure than VMs",
+          "answer": "Containers are always more secure than virtual machines",
           "why": "They're lighter, not stronger."
         },
         {
-          "answer": "Containers can't be patched",
+          "answer": "Containers can't be patched or rebuilt once deployed",
           "why": "Container images can be rebuilt and patched."
         },
         {
-          "answer": "Containers need a hypervisor",
+          "answer": "Containers need a hypervisor to run at all",
           "why": "They run on a container engine."
         }
       ],
@@ -2187,7 +2187,7 @@
     {
       "topic": "3.1 Architecture models",
       "question": "A factory's control systems run 20-year-old software that can't be patched. What is the BEST architecture choice?",
-      "answer": "Isolate the ICS/SCADA network (segmentation or air gap)",
+      "answer": "Isolate the ICS/SCADA network with segmentation",
       "why": "When you can't patch, limit who can reach it.",
       "wrong": [
         {
@@ -2195,11 +2195,11 @@
           "why": "That greatly increases exposure."
         },
         {
-          "answer": "Install antivirus on the PLCs",
+          "answer": "Install antivirus on all of the PLCs",
           "why": "PLCs often can't run antivirus."
         },
         {
-          "answer": "Replace it tonight without testing",
+          "answer": "Replace it tonight without testing first",
           "why": "That risks breaking production."
         }
       ],
@@ -2208,19 +2208,19 @@
     {
       "topic": "3.1 Architecture models",
       "question": "Which concern is MOST specific to IoT devices?",
-      "answer": "Weak default credentials and few or no updates",
+      "answer": "Weak default credentials and few updates",
       "why": "Cheap devices often ship insecure and stay that way.",
       "wrong": [
         {
-          "answer": "Too much processing power",
+          "answer": "Too much processing power for the tasks",
           "why": "IoT devices usually have little power."
         },
         {
-          "answer": "Mandatory MFA",
+          "answer": "Mandatory MFA on every device",
           "why": "Most IoT devices don't support it."
         },
         {
-          "answer": "Strong built-in encryption",
+          "answer": "Strong built-in encryption on all devices",
           "why": "That's usually missing."
         }
       ],
@@ -2229,19 +2229,19 @@
     {
       "topic": "3.1 Architecture models",
       "question": "Infrastructure as code (IaC) improves security MAINLY because:",
-      "answer": "Environments are built the same way every time from reviewed templates",
+      "answer": "Every environment is built from reviewed templates",
       "why": "Consistency removes manual mistakes.",
       "wrong": [
         {
-          "answer": "It encrypts all servers automatically",
+          "answer": "It automatically encrypts every server it builds",
           "why": "IaC doesn't automatically encrypt."
         },
         {
-          "answer": "It removes the need for access control",
+          "answer": "It removes the need for any access control",
           "why": "You still need access control."
         },
         {
-          "answer": "It prevents zero-days",
+          "answer": "It prevents zero-day attacks before they start",
           "why": "It can't stop unknown flaws."
         }
       ],
@@ -2250,19 +2250,19 @@
     {
       "topic": "3.1 Architecture models",
       "question": "Which statement about a centralized architecture versus a decentralized one is TRUE?",
-      "answer": "Centralized is easier to manage but can be a single point of failure",
+      "answer": "Centralized is easier to manage but is a single point of failure",
       "why": "One control point means one place to break.",
       "wrong": [
         {
-          "answer": "Decentralized always has fewer failures",
+          "answer": "Decentralized setups always have fewer failures than centralized",
           "why": "It has more parts to secure."
         },
         {
-          "answer": "Centralized can't be secured",
+          "answer": "Centralized designs can never be secured properly",
           "why": "It can, and it's often easier."
         },
         {
-          "answer": "They're identical",
+          "answer": "They offer identical control and resilience",
           "why": "They differ in control and resilience."
         }
       ],
@@ -2292,19 +2292,19 @@
     {
       "topic": "3.1 Architecture models",
       "question": "A hybrid cloud MOST often creates which challenge?",
-      "answer": "Keeping security policies consistent across on-premises and cloud",
+      "answer": "Keeping security policies consistent across both environments",
       "why": "Two environments mean two sets of controls to align.",
       "wrong": [
         {
-          "answer": "No internet access",
+          "answer": "Having no internet access between the environments",
           "why": "Hybrid clouds rely on connectivity."
         },
         {
-          "answer": "No need for identity",
+          "answer": "Needing no identity management across both",
           "why": "Identity must span both environments."
         },
         {
-          "answer": "Lower complexity",
+          "answer": "Lower complexity than a purely on-premises setup",
           "why": "Hybrid adds complexity."
         }
       ],
@@ -2313,19 +2313,19 @@
     {
       "topic": "3.2 Securing enterprise infrastructure",
       "question": "A device sits inline and can block malicious traffic as it passes. How is it placed, and what does it fail to if it crashes?",
-      "answer": "Inline (active). Fail-open keeps traffic flowing. Fail-closed blocks it.",
+      "answer": "Inline. Fail-open keeps traffic flowing; fail-closed blocks it.",
       "why": "Inline devices see and act on every packet. The failure mode decides availability versus security.",
       "wrong": [
         {
-          "answer": "Tap/monitor mode. It can block traffic.",
+          "answer": "Tap/monitor mode. It can block traffic by sending reset packets.",
           "why": "Passive taps only watch a copy of traffic. They can't block it."
         },
         {
-          "answer": "Inline. It always fails closed.",
+          "answer": "Inline. It always fails closed, with no option to change.",
           "why": "The failure mode is a choice you configure."
         },
         {
-          "answer": "Out of band. It routes traffic.",
+          "answer": "Out of band. It routes traffic between networks.",
           "why": "Out-of-band devices aren't in the traffic path."
         }
       ],
@@ -2338,15 +2338,15 @@
       "why": "WAFs inspect application-layer HTTP content.",
       "wrong": [
         {
-          "answer": "A stateless packet filter",
+          "answer": "A stateless packet filter at the edge",
           "why": "It only sees IPs and ports."
         },
         {
-          "answer": "A layer 4 firewall",
+          "answer": "A layer 4 firewall that checks ports only",
           "why": "Layer 4 doesn't read web payloads."
         },
         {
-          "answer": "A network tap",
+          "answer": "A network tap on the web server's link",
           "why": "Taps can't block traffic."
         }
       ],
@@ -2359,11 +2359,11 @@
       "why": "It grants access per app, not to the whole network.",
       "wrong": [
         {
-          "answer": "Opening RDP to the internet",
+          "answer": "Opening RDP to the internet, protected by a strong password",
           "why": "RDP is a top attack target."
         },
         {
-          "answer": "A full-tunnel VPN with a shared password",
+          "answer": "A full-tunnel VPN with one shared password",
           "why": "Shared credentials remove accountability."
         },
         {
@@ -2380,15 +2380,15 @@
       "why": "Port-based NAC, usually with RADIUS.",
       "wrong": [
         {
-          "answer": "Encrypt Wi-Fi",
+          "answer": "Encrypt Wi-Fi traffic between clients and the router",
           "why": "That's WPA3. 802.1X can be part of it, but its role is authentication."
         },
         {
-          "answer": "Assign IP addresses",
+          "answer": "Assign IP addresses to devices when they connect",
           "why": "That's DHCP."
         },
         {
-          "answer": "Filter web content",
+          "answer": "Filter web content for users on the network",
           "why": "That's a proxy."
         }
       ],
@@ -2439,19 +2439,19 @@
     {
       "topic": "3.2 Securing enterprise infrastructure",
       "question": "A jump server (jump box) is used to:",
-      "answer": "Give admins one hardened, monitored entry point into a secure zone",
+      "answer": "Give admins one hardened, monitored way in",
       "why": "It centralizes and logs admin access.",
       "wrong": [
         {
-          "answer": "Speed up the network",
+          "answer": "Speed up traffic between two network segments",
           "why": "It's about access, not speed."
         },
         {
-          "answer": "Replace firewalls",
+          "answer": "Replace the firewalls at the network edge",
           "why": "It works with firewalls."
         },
         {
-          "answer": "Store backups",
+          "answer": "Store backups of admin configuration files",
           "why": "That's not its role."
         }
       ],
@@ -2481,19 +2481,19 @@
     {
       "topic": "3.2 Securing enterprise infrastructure",
       "question": "Security zones are designed so that:",
-      "answer": "Traffic between zones of different trust levels passes through controls",
+      "answer": "Traffic crossing zones of different trust passes controls",
       "why": "Boundaries are where policy is enforced.",
       "wrong": [
         {
-          "answer": "Every device can talk freely",
+          "answer": "Every device can talk freely to every other device",
           "why": "That's a flat network."
         },
         {
-          "answer": "All zones share the same trust level",
+          "answer": "All zones are given the same trust level",
           "why": "Then they wouldn't be separate zones."
         },
         {
-          "answer": "Encryption isn't needed",
+          "answer": "Encryption isn't needed once traffic is inside a zone",
           "why": "Zones and encryption work together."
         }
       ],
@@ -2502,19 +2502,19 @@
     {
       "topic": "3.2 Securing enterprise infrastructure",
       "question": "An IPS is set to fail-open on a hospital's patient monitoring network. Why might this be chosen?",
-      "answer": "Keeping traffic flowing (availability) is more important than blocking during a failure",
+      "answer": "Availability matters more than blocking during a failure",
       "why": "Patient safety depends on uptime.",
       "wrong": [
         {
-          "answer": "Fail-open is always more secure",
+          "answer": "Fail-open is always the more secure choice for hospitals",
           "why": "It's less secure, but more available."
         },
         {
-          "answer": "It encrypts traffic",
+          "answer": "It keeps all traffic encrypted while the IPS is down",
           "why": "Failure modes don't encrypt."
         },
         {
-          "answer": "Fail-open blocks all traffic during failure",
+          "answer": "Fail-open blocks all traffic until the IPS recovers",
           "why": "Fail-open lets traffic through. Fail-closed blocks it."
         }
       ],
@@ -2523,19 +2523,19 @@
     {
       "topic": "3.3–3.4 Data protection & resilience",
       "question": "A database must be readable even if an attacker steals the physical disk. Which protection applies?",
-      "answer": "Encryption at rest",
+      "answer": "Encryption at rest on the disk",
       "why": "It protects stored data on disk.",
       "wrong": [
         {
-          "answer": "TLS",
+          "answer": "TLS on the connection",
           "why": "TLS protects data in transit."
         },
         {
-          "answer": "Hashing",
+          "answer": "Hashing of the stored data",
           "why": "Hashing can't be reversed, so the data couldn't be read back."
         },
         {
-          "answer": "Masking",
+          "answer": "Masking of the displayed values",
           "why": "Masking only changes what's displayed."
         }
       ],
@@ -2569,15 +2569,15 @@
       "why": "It's about how much data loss you can accept.",
       "wrong": [
         {
-          "answer": "RTO",
+          "answer": "RTO (recovery time objective)",
           "why": "RTO is how long you can be down."
         },
         {
-          "answer": "MTTR",
+          "answer": "MTTR (mean time to repair)",
           "why": "That's the average time to repair."
         },
         {
-          "answer": "MTBF",
+          "answer": "MTBF (mean time between failures)",
           "why": "That's the average time between failures."
         }
       ],
@@ -2632,15 +2632,15 @@
       "why": "It spreads the load and removes a single point of failure.",
       "wrong": [
         {
-          "answer": "A UPS",
+          "answer": "A UPS that keeps the power on during outages",
           "why": "A UPS covers power, not server failure."
         },
         {
-          "answer": "RAID 0",
+          "answer": "RAID 0 striping across two disks for speed",
           "why": "RAID 0 has no redundancy."
         },
         {
-          "answer": "Cold backups",
+          "answer": "Cold backups stored in an offsite vault",
           "why": "They aren't live."
         }
       ],
@@ -2670,19 +2670,19 @@
     {
       "topic": "3.3–3.4 Data protection & resilience",
       "question": "A tabletop exercise is BEST described as:",
-      "answer": "A discussion-based walk-through of a scenario, with no systems actually changed",
+      "answer": "A discussion-based walk-through of a scenario",
       "why": "It tests the plan and roles cheaply.",
       "wrong": [
         {
-          "answer": "A full failover to the backup site",
+          "answer": "A full failover to the backup site under real load",
           "why": "That's a failover test."
         },
         {
-          "answer": "A penetration test",
+          "answer": "A penetration test run against live systems",
           "why": "That's an attack simulation on real systems."
         },
         {
-          "answer": "A simulated phishing campaign",
+          "answer": "A simulated phishing campaign sent to staff",
           "why": "That's awareness testing."
         }
       ],
@@ -2691,19 +2691,19 @@
     {
       "topic": "3.3–3.4 Data protection & resilience",
       "question": "A generator plus a UPS protects mainly against:",
-      "answer": "Power outages. The UPS bridges the gap until the generator starts.",
+      "answer": "Power outages. The UPS covers until the generator starts.",
       "why": "The UPS gives short-term power. The generator gives long-term power.",
       "wrong": [
         {
-          "answer": "Ransomware",
+          "answer": "Ransomware that encrypts files across the file servers",
           "why": "Power gear doesn't stop malware."
         },
         {
-          "answer": "Data theft",
+          "answer": "Data theft by a malicious insider on the network",
           "why": "That isn't a power problem."
         },
         {
-          "answer": "Disk failure",
+          "answer": "Disk failure in one of the storage arrays",
           "why": "Power gear doesn't protect against drive failure. RAID does."
         }
       ],
@@ -2716,15 +2716,15 @@
       "why": "It assigns sensitivity levels that drive which controls apply.",
       "wrong": [
         {
-          "answer": "Data sovereignty",
+          "answer": "Data sovereignty rules",
           "why": "That's about location law."
         },
         {
-          "answer": "Tokenization",
+          "answer": "Tokenization of records",
           "why": "That's a protection method, not labeling."
         },
         {
-          "answer": "Geofencing",
+          "answer": "Geofencing by location",
           "why": "That's location-based control."
         }
       ],
@@ -2733,19 +2733,19 @@
     {
       "topic": "4.1 Securing computing resources",
       "question": "A company lets employees use personal phones for email, but must be able to wipe ONLY company data if a phone is lost. Which is BEST?",
-      "answer": "MDM with containerization (work profile) and selective wipe",
+      "answer": "MDM with containerization and selective wipe",
       "why": "Company data stays in a separate container that can be wiped on its own.",
       "wrong": [
         {
-          "answer": "A full device wipe",
+          "answer": "A full device wipe of the employee's phone",
           "why": "That deletes the employee's personal data too, which is bad for BYOD."
         },
         {
-          "answer": "COPE devices",
+          "answer": "Company-owned COPE devices issued to staff",
           "why": "COPE means the company owns the phones. The scenario says personal phones."
         },
         {
-          "answer": "Disabling email on phones",
+          "answer": "Turning off email on personal phones",
           "why": "That doesn't meet the business need."
         }
       ],
@@ -2758,15 +2758,15 @@
       "why": "The company owns the device, and it's only for work.",
       "wrong": [
         {
-          "answer": "BYOD",
+          "answer": "BYOD (bring your own device)",
           "why": "Employees own the devices, so the company has the least control."
         },
         {
-          "answer": "COPE",
+          "answer": "COPE (corporate-owned, personally enabled)",
           "why": "Personal use is allowed, so there's somewhat less control."
         },
         {
-          "answer": "CYOD",
+          "answer": "CYOD (choose your own device)",
           "why": "The employee picks the model, but personal use may still be allowed."
         }
       ],
@@ -2779,15 +2779,15 @@
       "why": "They find unauthorized APs and coverage gaps.",
       "wrong": [
         {
-          "answer": "A heat map only",
+          "answer": "A heat map of the signal strength only",
           "why": "A heat map shows signal coverage. It doesn't specifically hunt rogue APs."
         },
         {
-          "answer": "Disabling SSID broadcast",
+          "answer": "Disabling SSID broadcast on the network",
           "why": "Hidden SSIDs are easy to find and don't stop rogue APs."
         },
         {
-          "answer": "MAC filtering",
+          "answer": "MAC filtering on the access points",
           "why": "MAC addresses can be spoofed, and it doesn't detect rogue APs."
         }
       ],
@@ -2800,15 +2800,15 @@
       "why": "It examines source code without running it.",
       "wrong": [
         {
-          "answer": "Dynamic analysis (DAST)",
+          "answer": "Dynamic application testing (DAST)",
           "why": "DAST tests the running application."
         },
         {
-          "answer": "Fuzzing",
+          "answer": "Fuzzing with random input",
           "why": "Fuzzing throws random input at a running program."
         },
         {
-          "answer": "Penetration testing",
+          "answer": "A penetration test of the app",
           "why": "That's done on running systems, later in the process."
         }
       ],
@@ -2817,15 +2817,15 @@
     {
       "topic": "4.1 Securing computing resources",
       "question": "Code signing gives users confidence that:",
-      "answer": "The software came from the publisher and wasn't changed",
+      "answer": "It came from the publisher and wasn't changed",
       "why": "The signature proves who made it and that it's intact.",
       "wrong": [
         {
-          "answer": "The software has no bugs",
+          "answer": "The software has no bugs or vulnerabilities left",
           "why": "Signed code can still have bugs."
         },
         {
-          "answer": "The software is encrypted",
+          "answer": "The software is encrypted while it is installed",
           "why": "Signing isn't encrypting."
         },
         {
@@ -2859,19 +2859,19 @@
     {
       "topic": "4.1 Securing computing resources",
       "question": "A sandbox is used in security to:",
-      "answer": "Run untrusted code in isolation and watch what it does",
+      "answer": "Run untrusted code in a safe, isolated area",
       "why": "Nothing it does can harm the real system.",
       "wrong": [
         {
-          "answer": "Store backups",
+          "answer": "Store backups of production servers offsite",
           "why": "That's not its purpose."
         },
         {
-          "answer": "Encrypt email",
+          "answer": "Encrypt email messages between staff",
           "why": "That's unrelated."
         },
         {
-          "answer": "Speed up builds",
+          "answer": "Speed up the build process for developers",
           "why": "That's not its purpose."
         }
       ],
@@ -2880,19 +2880,19 @@
     {
       "topic": "4.1 Securing computing resources",
       "question": "Secure baselines for servers should be:",
-      "answer": "Defined, deployed and continuously monitored for drift",
+      "answer": "Defined, deployed and monitored for drift",
       "why": "Establish, deploy, maintain.",
       "wrong": [
         {
-          "answer": "Written once and never updated",
+          "answer": "Written once and then never updated",
           "why": "Threats change, so baselines must change."
         },
         {
-          "answer": "Different on every server",
+          "answer": "Different on every server for variety",
           "why": "Inconsistency causes weaknesses."
         },
         {
-          "answer": "Used only for workstations",
+          "answer": "Used only for workstations, not servers",
           "why": "Servers need baselines too."
         }
       ],
@@ -2901,19 +2901,19 @@
     {
       "topic": "4.1 Securing computing resources",
       "question": "Which Wi-Fi authentication protocol uses a server certificate and tunnels the user's credentials?",
-      "answer": "PEAP or EAP-TTLS",
+      "answer": "PEAP or EAP-TTLS with a server certificate",
       "why": "These create a TLS tunnel first, then send credentials inside it.",
       "wrong": [
         {
-          "answer": "EAP-TLS",
+          "answer": "EAP-TLS, which uses client certificates",
           "why": "EAP-TLS uses client certificates instead of passwords."
         },
         {
-          "answer": "WEP",
+          "answer": "WEP with a long shared key on every device",
           "why": "Broken, and not EAP."
         },
         {
-          "answer": "PSK",
+          "answer": "PSK, a shared password for every user",
           "why": "PSK is a shared password, not EAP."
         }
       ],
@@ -2926,15 +2926,15 @@
       "why": "The data can't be read, and it can be erased.",
       "wrong": [
         {
-          "answer": "A strong Wi-Fi password",
+          "answer": "A strong Wi-Fi password on the laptop",
           "why": "That doesn't protect data on a stolen laptop."
         },
         {
-          "answer": "A BIOS password",
+          "answer": "A BIOS password set by the user",
           "why": "It can be bypassed by removing the drive."
         },
         {
-          "answer": "Antivirus",
+          "answer": "Antivirus software with current signatures",
           "why": "It doesn't stop someone reading the disk."
         }
       ],
@@ -3006,19 +3006,19 @@
     {
       "topic": "4.2–4.3 Asset & vulnerability management",
       "question": "A patch can't be applied for 30 days. What is the BEST interim step?",
-      "answer": "Apply compensating controls (segmenting, extra monitoring) and document an exception",
+      "answer": "Apply compensating controls and document an exception",
       "why": "This reduces risk and records the decision.",
       "wrong": [
         {
-          "answer": "Ignore it",
+          "answer": "Ignore it until the patch can be applied safely",
           "why": "Accepting risk without documenting it isn't proper."
         },
         {
-          "answer": "Delete the server",
+          "answer": "Delete the server until the patch is ready for it",
           "why": "That's too extreme without analysis."
         },
         {
-          "answer": "Turn off logging",
+          "answer": "Turn off logging to reduce the noise",
           "why": "That reduces visibility."
         }
       ],
@@ -3031,15 +3031,15 @@
       "why": "It verifies the vulnerability is gone.",
       "wrong": [
         {
-          "answer": "Assuming it worked",
+          "answer": "Assuming it worked because nothing broke",
           "why": "Never assume. Verify."
         },
         {
-          "answer": "Closing the ticket",
+          "answer": "Closing the ticket once the patch is installed",
           "why": "Closing a ticket isn't verification."
         },
         {
-          "answer": "Rebooting only",
+          "answer": "Rebooting the server after the patch",
           "why": "A reboot doesn't prove the patch applied."
         }
       ],
@@ -3048,19 +3048,19 @@
     {
       "topic": "4.2–4.3 Asset & vulnerability management",
       "question": "An asset inventory is the foundation of vulnerability management because:",
-      "answer": "You can't protect or scan what you don't know exists",
+      "answer": "You can't protect what you don't know about",
       "why": "Unknown assets are blind spots.",
       "wrong": [
         {
-          "answer": "It encrypts devices",
+          "answer": "It automatically encrypts all of the devices",
           "why": "Inventories don't encrypt."
         },
         {
-          "answer": "It replaces patching",
+          "answer": "It replaces the need for patching altogether",
           "why": "It supports patching."
         },
         {
-          "answer": "It's only for audits",
+          "answer": "It is only needed once a year for audits",
           "why": "It's operationally essential."
         }
       ],
@@ -3111,19 +3111,19 @@
     {
       "topic": "4.2–4.3 Asset & vulnerability management",
       "question": "A bug bounty program BEST helps by:",
-      "answer": "Rewarding outside researchers for responsibly reporting flaws",
+      "answer": "Rewarding outside researchers for reporting flaws",
       "why": "It gives you many testers outside your company.",
       "wrong": [
         {
-          "answer": "Replacing internal security teams",
+          "answer": "Replacing the internal security team entirely",
           "why": "It supplements them."
         },
         {
-          "answer": "Guaranteeing no vulnerabilities",
+          "answer": "Guaranteeing there are no vulnerabilities",
           "why": "Nothing guarantees that."
         },
         {
-          "answer": "Finding every bug before release",
+          "answer": "Finding every bug before the product is released",
           "why": "Outside researchers find some bugs, usually after release."
         }
       ],
@@ -3132,19 +3132,19 @@
     {
       "topic": "4.2–4.3 Asset & vulnerability management",
       "question": "CVE identifiers are used to:",
-      "answer": "Give each publicly known vulnerability a standard ID",
+      "answer": "Give each public vulnerability a standard ID",
       "why": "Everyone can refer to the same flaw by one name.",
       "wrong": [
         {
-          "answer": "Score severity",
+          "answer": "Score how severe a vulnerability is",
           "why": "CVSS scores severity."
         },
         {
-          "answer": "Patch automatically",
+          "answer": "Install patches for vulnerabilities automatically",
           "why": "CVEs are identifiers, not fixes."
         },
         {
-          "answer": "List affected vendors' patches",
+          "answer": "List every vendor patch for a vulnerability",
           "why": "CVE gives an ID. Vendors publish patches separately."
         }
       ],
@@ -3153,7 +3153,7 @@
     {
       "topic": "4.4 Alerting and monitoring",
       "question": "A SIEM raises 10,000 alerts a day, and analysts have started ignoring them. What is the BEST first improvement?",
-      "answer": "Tune correlation rules and thresholds to cut false positives",
+      "answer": "Tune the correlation rules to cut false positives",
       "why": "Alert fatigue is fixed by tuning, not by more alerts.",
       "wrong": [
         {
@@ -3161,11 +3161,11 @@
           "why": "More sources before tuning means more noise."
         },
         {
-          "answer": "Lower every alert's severity",
+          "answer": "Lower the severity of every alert on the dashboard",
           "why": "That hides real problems along with the noise."
         },
         {
-          "answer": "Send all alerts to email instead of the console",
+          "answer": "Send all of the alerts to email instead",
           "why": "Moving the noise doesn't reduce it."
         }
       ],
@@ -3237,19 +3237,19 @@
     {
       "topic": "4.4 Alerting and monitoring",
       "question": "A monitoring tool moves a suspicious file into an isolated area instead of deleting it. Why is this BEST practice?",
-      "answer": "The file can be analyzed later, and restored if it was a false positive",
+      "answer": "The file can be analyzed later or restored",
       "why": "Quarantine contains without destroying.",
       "wrong": [
         {
-          "answer": "It deletes the file more securely",
+          "answer": "It deletes the file more securely than normal",
           "why": "Quarantine doesn't delete."
         },
         {
-          "answer": "It encrypts the file for compliance",
+          "answer": "It encrypts the file to meet compliance rules",
           "why": "That's not the purpose."
         },
         {
-          "answer": "It stops the SIEM from logging it",
+          "answer": "It stops the SIEM from logging the detection",
           "why": "Logging still happens."
         }
       ],
@@ -3258,7 +3258,7 @@
     {
       "topic": "4.4 Alerting and monitoring",
       "question": "A breach is discovered 9 months after it started, but the company only keeps logs for 30 days. What is the main problem?",
-      "answer": "Log retention is too short to investigate the full timeline",
+      "answer": "Log retention is too short for the full timeline",
       "why": "Evidence from the start of the breach is gone.",
       "wrong": [
         {
@@ -3266,11 +3266,11 @@
           "why": "Rules can't analyze logs that were deleted."
         },
         {
-          "answer": "Logs should be stored on each host",
+          "answer": "Logs should be stored on each host instead",
           "why": "Local storage doesn't fix short retention."
         },
         {
-          "answer": "NTP wasn't configured",
+          "answer": "NTP was not configured on the servers",
           "why": "Time sync matters, but the logs no longer exist."
         }
       ],
@@ -3279,19 +3279,19 @@
     {
       "topic": "4.4 Alerting and monitoring",
       "question": "Which is a TRADE-OFF of agentless monitoring compared with agent-based?",
-      "answer": "Easier to deploy, but usually less detailed host data",
+      "answer": "Easier to deploy, but usually less detailed",
       "why": "No software to install, but a shallower view.",
       "wrong": [
         {
-          "answer": "More detailed, but harder to deploy",
+          "answer": "More detailed host data, but harder to deploy",
           "why": "That describes agent-based."
         },
         {
-          "answer": "It can't monitor servers at all",
+          "answer": "It can't monitor servers at all, only desktops",
           "why": "It can, remotely."
         },
         {
-          "answer": "It requires an agent on each host",
+          "answer": "It requires software installed on each host",
           "why": "That's agent-based."
         }
       ],
@@ -3321,19 +3321,19 @@
     {
       "topic": "4.4 Alerting and monitoring",
       "question": "How can a team BEST prove its alerts would actually fire during a real attack?",
-      "answer": "Run simulated attacks (purple team) and confirm detections",
+      "answer": "Run simulated attacks and confirm detections",
       "why": "Testing validates detection coverage.",
       "wrong": [
         {
-          "answer": "Read the vendor's detection list",
+          "answer": "Read the vendor's list of supported detections",
           "why": "A vendor list doesn't prove your configuration works."
         },
         {
-          "answer": "Count the number of rules enabled",
+          "answer": "Count the number of detection rules enabled",
           "why": "Rule count doesn't prove effectiveness."
         },
         {
-          "answer": "Wait for a real incident",
+          "answer": "Wait for a real incident to see what fires",
           "why": "Too late."
         }
       ],
@@ -3405,19 +3405,19 @@
     {
       "topic": "4.5 Enterprise security capabilities",
       "question": "A user clicks a phishing link, but the browser can't load the site because the domain is on a blocklist checked before the connection. Which control did this?",
-      "answer": "DNS filtering",
+      "answer": "DNS filtering of bad domains",
       "why": "Blocks lookups to known bad domains.",
       "wrong": [
         {
-          "answer": "A WAF",
+          "answer": "A WAF in front of your web server",
           "why": "A WAF protects your web server, not users browsing."
         },
         {
-          "answer": "DLP",
+          "answer": "DLP watching outbound data",
           "why": "DLP watches data leaving, not sites being visited."
         },
         {
-          "answer": "SPF",
+          "answer": "SPF checks on incoming mail",
           "why": "SPF validates email senders."
         }
       ],
@@ -3430,15 +3430,15 @@
       "why": "It compares file hashes against a baseline.",
       "wrong": [
         {
-          "answer": "NAC",
+          "answer": "Network access control (NAC)",
           "why": "NAC checks devices joining the network."
         },
         {
-          "answer": "DLP",
+          "answer": "Data loss prevention (DLP)",
           "why": "DLP watches for sensitive data leaving."
         },
         {
-          "answer": "IPS",
+          "answer": "An intrusion prevention system (IPS)",
           "why": "An IPS inspects network traffic, not file changes on disk."
         }
       ],
@@ -3451,15 +3451,15 @@
       "why": "It checks device health before granting access.",
       "wrong": [
         {
-          "answer": "802.1X alone",
+          "answer": "802.1X authentication alone",
           "why": "802.1X authenticates. Posture checking is the NAC part."
         },
         {
-          "answer": "Geofencing",
+          "answer": "Geofencing based on location",
           "why": "Geofencing is location-based."
         },
         {
-          "answer": "EDR",
+          "answer": "EDR running on the endpoint",
           "why": "EDR detects threats. It doesn't control network admission."
         }
       ],
@@ -3510,19 +3510,19 @@
     {
       "topic": "4.5 Enterprise security capabilities",
       "question": "An admin wants every Windows PC in the domain to lock after 10 minutes idle. What is the BEST tool?",
-      "answer": "Group Policy",
+      "answer": "Group Policy in the domain",
       "why": "Pushes settings to many domain computers at once.",
       "wrong": [
         {
-          "answer": "SELinux",
+          "answer": "SELinux on each computer",
           "why": "SELinux is for Linux."
         },
         {
-          "answer": "NAC",
+          "answer": "NAC on the network switches",
           "why": "NAC controls network access, not screen locks."
         },
         {
-          "answer": "MDM",
+          "answer": "MDM on the company's phones",
           "why": "MDM is mainly for mobile devices."
         }
       ],
@@ -3531,19 +3531,19 @@
     {
       "topic": "4.5 Enterprise security capabilities",
       "question": "A compromised web service running as root on Linux still can't read files outside its allowed paths. Which feature MOST likely stopped it?",
-      "answer": "SELinux (mandatory access control)",
+      "answer": "SELinux mandatory access control",
       "why": "MAC policies restrict even root-run processes.",
       "wrong": [
         {
-          "answer": "File permissions alone",
+          "answer": "Standard file permissions alone",
           "why": "Root can bypass normal permissions."
         },
         {
-          "answer": "A host firewall",
+          "answer": "A host-based firewall on the server",
           "why": "Firewalls control traffic, not file reads."
         },
         {
-          "answer": "FIM",
+          "answer": "File integrity monitoring (FIM)",
           "why": "FIM alerts on changes. It doesn't block reads."
         }
       ],
@@ -3573,19 +3573,19 @@
     {
       "topic": "4.6 Identity and access management",
       "question": "Employees log in once in the morning and reach email, HR and CRM apps without logging in again. What is this?",
-      "answer": "Single sign-on (SSO)",
+      "answer": "Single sign-on (SSO) for all apps",
       "why": "One authentication, many apps.",
       "wrong": [
         {
-          "answer": "Federation",
+          "answer": "Federation between two companies",
           "why": "Federation is trust between organizations. This is within one company."
         },
         {
-          "answer": "MFA",
+          "answer": "Multifactor authentication (MFA)",
           "why": "MFA is multiple factors, not multiple apps."
         },
         {
-          "answer": "Password vaulting",
+          "answer": "Password vaulting for shared accounts",
           "why": "A vault stores credentials but doesn't make one login work everywhere."
         }
       ],
@@ -3594,19 +3594,19 @@
     {
       "topic": "4.6 Identity and access management",
       "question": "A partner's employees log in to your portal using their own company accounts through SAML. What is this?",
-      "answer": "Federation",
+      "answer": "Federation across companies",
       "why": "Two identity systems trust each other.",
       "wrong": [
         {
-          "answer": "SSO only",
+          "answer": "SSO within a single company",
           "why": "SSO within one org doesn't involve outside identities."
         },
         {
-          "answer": "Kerberos",
+          "answer": "Kerberos inside a single domain",
           "why": "Kerberos is mostly within one domain."
         },
         {
-          "answer": "LDAP",
+          "answer": "LDAP directory queries only",
           "why": "LDAP is a directory protocol, not cross-org trust."
         }
       ],
@@ -3636,19 +3636,19 @@
     {
       "topic": "4.6 Identity and access management",
       "question": "Access to a finance app is allowed only for Finance staff, on a managed device, from the US, between 8 a.m. and 6 p.m. Which model?",
-      "answer": "Attribute-based (ABAC)",
+      "answer": "Attribute-based access control (ABAC)",
       "why": "Several attributes are evaluated together.",
       "wrong": [
         {
-          "answer": "Role-based (RBAC)",
+          "answer": "Role-based access control (RBAC)",
           "why": "RBAC can't easily handle device, location and time together."
         },
         {
-          "answer": "Rule-based",
+          "answer": "Rule-based access control",
           "why": "Rule-based uses global rules, like time of day, not combined user attributes."
         },
         {
-          "answer": "MAC",
+          "answer": "Mandatory access control (MAC)",
           "why": "MAC uses classification labels."
         }
       ],
@@ -3678,19 +3678,19 @@
     {
       "topic": "4.6 Identity and access management",
       "question": "Admins request elevated rights through a tool, get them for 2 hours, and the session is recorded. What is this?",
-      "answer": "Privileged access management with just-in-time access",
+      "answer": "Privileged access management (PAM)",
       "why": "No standing admin rights for attackers to steal.",
       "wrong": [
         {
-          "answer": "Role-based access control",
+          "answer": "Role-based access control (RBAC)",
           "why": "RBAC gives standing permissions, not time-limited ones."
         },
         {
-          "answer": "Federation",
+          "answer": "Federation with an outside identity provider",
           "why": "Federation is cross-org trust."
         },
         {
-          "answer": "Single sign-on",
+          "answer": "Single sign-on for internal apps",
           "why": "SSO is about convenience, not temporary privilege."
         }
       ],
@@ -3703,15 +3703,15 @@
       "why": "Access builds up over job changes.",
       "wrong": [
         {
-          "answer": "Least privilege. Add more permissions.",
+          "answer": "Least privilege. Add more permissions to roles.",
           "why": "Least privilege is the goal being violated."
         },
         {
-          "answer": "Separation of duties. Rotate jobs.",
+          "answer": "Separation of duties. Rotate jobs each year.",
           "why": "SoD splits tasks. This is about leftover access."
         },
         {
-          "answer": "Provisioning error. Disable MFA.",
+          "answer": "Provisioning error. Disable MFA for the user.",
           "why": "Disabling MFA weakens security."
         }
       ],
@@ -3762,7 +3762,7 @@
     {
       "topic": "4.6 Identity and access management",
       "question": "An employee is fired at 10 a.m. Which IAM action is MOST urgent?",
-      "answer": "Disable all their accounts and revoke active sessions immediately",
+      "answer": "Disable all their accounts and revoke active sessions",
       "why": "Stops misuse by an upset insider.",
       "wrong": [
         {
@@ -3774,7 +3774,7 @@
           "why": "Better to disable completely."
         },
         {
-          "answer": "Collect their badge only",
+          "answer": "Collect their badge and laptop only",
           "why": "Digital access must also be removed."
         }
       ],
@@ -3846,19 +3846,19 @@
     {
       "topic": "4.7–4.8 Automation & incident response",
       "question": "A hard drive is passed from a responder to a forensic lab, and each handoff is signed and timed. What does this protect?",
-      "answer": "Chain of custody (evidence integrity in court)",
+      "answer": "Chain of custody (evidence integrity)",
       "why": "Proves nobody could tamper with it unrecorded.",
       "wrong": [
         {
-          "answer": "Order of volatility",
+          "answer": "Order of volatility for evidence collection",
           "why": "That's about what to collect first."
         },
         {
-          "answer": "Legal hold",
+          "answer": "A legal hold on the drive's data",
           "why": "That's preserving data from deletion."
         },
         {
-          "answer": "Non-repudiation of email",
+          "answer": "Non-repudiation of email messages",
           "why": "That's from digital signatures."
         }
       ],
@@ -3888,19 +3888,19 @@
     {
       "topic": "4.7–4.8 Automation & incident response",
       "question": "A SOAR playbook disables accounts that show impossible travel. Which is the GREATEST risk of this automation?",
-      "answer": "A false positive could lock out legitimate users at scale",
+      "answer": "A false positive could lock out real users at scale",
       "why": "Automation repeats mistakes quickly.",
       "wrong": [
         {
-          "answer": "It's slower than a human",
+          "answer": "It is much slower to respond than a human analyst",
           "why": "Automation is faster."
         },
         {
-          "answer": "It can't be audited",
+          "answer": "It can't be audited or reviewed after it has run",
           "why": "Playbooks can be logged and reviewed."
         },
         {
-          "answer": "It requires disabling the SIEM",
+          "answer": "It requires disabling the SIEM before it can run",
           "why": "SOAR works alongside the SIEM."
         }
       ],
@@ -3951,7 +3951,7 @@
     {
       "topic": "4.7–4.8 Automation & incident response",
       "question": "Which BEST describes a tabletop exercise compared with a simulation?",
-      "answer": "Tabletop is a discussion of a scenario. A simulation acts it out with real tools or systems.",
+      "answer": "Tabletop is a discussion. A simulation uses real tools.",
       "why": "Tabletops are cheaper. Simulations are more realistic.",
       "wrong": [
         {
@@ -3959,11 +3959,11 @@
           "why": "Reversed."
         },
         {
-          "answer": "They're identical",
+          "answer": "They are identical in realism and in cost",
           "why": "They differ in realism."
         },
         {
-          "answer": "Tabletops are only for executives",
+          "answer": "Tabletops are only for executives. Simulations are for IT.",
           "why": "Any team can run one."
         }
       ],
@@ -3972,19 +3972,19 @@
     {
       "topic": "4.7–4.8 Automation & incident response",
       "question": "After an incident, which output MOST improves future response?",
-      "answer": "An updated IR plan based on the lessons-learned meeting",
+      "answer": "An updated IR plan from the lessons-learned meeting",
       "why": "Feeds back into preparation.",
       "wrong": [
         {
-          "answer": "A final invoice for the forensics firm",
+          "answer": "A final invoice from the outside forensics firm",
           "why": "Necessary, but doesn't improve response."
         },
         {
-          "answer": "Deleting incident tickets to save space",
+          "answer": "Deleting resolved incident tickets to save space",
           "why": "Destroys knowledge."
         },
         {
-          "answer": "A new firewall purchased without analysis",
+          "answer": "A new firewall bought without any analysis",
           "why": "Unfocused spending."
         }
       ],
@@ -3993,19 +3993,19 @@
     {
       "topic": "4.9 Data sources for investigations",
       "question": "Which source would show that a user ran 'powershell -enc <long base64>' on their laptop?",
-      "answer": "Endpoint logs (e.g., Windows event logs or EDR telemetry)",
+      "answer": "Endpoint logs (Windows events or EDR)",
       "why": "Host logs record process creation and command lines.",
       "wrong": [
         {
-          "answer": "Firewall logs",
+          "answer": "Firewall logs from the network edge",
           "why": "They show connections, not commands run."
         },
         {
-          "answer": "NetFlow",
+          "answer": "NetFlow records of the traffic volume",
           "why": "Traffic summaries only."
         },
         {
-          "answer": "DNS logs",
+          "answer": "DNS logs showing the name lookups",
           "why": "They'd show lookups, not the command."
         }
       ],
@@ -4018,15 +4018,15 @@
       "why": "They record each allowed or denied connection.",
       "wrong": [
         {
-          "answer": "Application logs",
+          "answer": "Application logs from the web server",
           "why": "Apps don't log network blocks."
         },
         {
-          "answer": "Vulnerability scan results",
+          "answer": "Vulnerability scan results for the host",
           "why": "Unrelated to traffic."
         },
         {
-          "answer": "Windows Security log",
+          "answer": "Windows Security logs from the laptop",
           "why": "It logs host security events, not perimeter blocks."
         }
       ],
@@ -4077,19 +4077,19 @@
     {
       "topic": "4.9 Data sources for investigations",
       "question": "Logs from three servers show the same attack at 2:01, 2:47 and 1:55. Investigators can't build a timeline. What MOST likely caused this?",
-      "answer": "The servers' clocks weren't synchronized (no NTP)",
+      "answer": "The server clocks weren't synchronized",
       "why": "Unsynced clocks break correlation.",
       "wrong": [
         {
-          "answer": "Log retention was too short",
+          "answer": "Log retention was too short on those servers",
           "why": "The logs exist, so retention isn't the issue."
         },
         {
-          "answer": "The SIEM wasn't tuned",
+          "answer": "The SIEM hadn't been tuned for the attack",
           "why": "Tuning affects alerts, not timestamps."
         },
         {
-          "answer": "The logs were encrypted",
+          "answer": "The logs were encrypted before collection",
           "why": "Encryption doesn't change timestamps."
         }
       ],
@@ -4119,19 +4119,19 @@
     {
       "topic": "4.9 Data sources for investigations",
       "question": "Which data source would show that a server is MISSING a critical patch?",
-      "answer": "A vulnerability scan report",
+      "answer": "A vulnerability scan report on the host",
       "why": "It lists missing patches and weaknesses.",
       "wrong": [
         {
-          "answer": "Firewall logs",
+          "answer": "Firewall logs from the network edge",
           "why": "They show traffic."
         },
         {
-          "answer": "NetFlow",
+          "answer": "NetFlow records of traffic volume",
           "why": "Traffic metadata."
         },
         {
-          "answer": "Badge access logs",
+          "answer": "Badge access logs for the server room",
           "why": "Physical access."
         }
       ],
@@ -4144,15 +4144,15 @@
       "why": "Unusual, but not yet proof of compromise.",
       "wrong": [
         {
-          "answer": "A confirmed breach",
+          "answer": "A confirmed breach of the admin account",
           "why": "It's suspicious, but needs confirmation."
         },
         {
-          "answer": "A false negative",
+          "answer": "A false negative from the SIEM",
           "why": "A false negative is a missed event. This was logged."
         },
         {
-          "answer": "A true negative",
+          "answer": "A true negative from the monitoring tool",
           "why": "This is a notable event, not a correct 'nothing happened.'"
         }
       ],
@@ -4161,19 +4161,19 @@
     {
       "topic": "4.9 Data sources for investigations",
       "question": "To prove that 5 GB of customer data actually LEFT the network, which source is MOST useful?",
-      "answer": "Flow or firewall logs showing large outbound transfers",
+      "answer": "Firewall logs showing large outbound transfers",
       "why": "They show volume and destination.",
       "wrong": [
         {
-          "answer": "Antivirus logs",
+          "answer": "Antivirus logs showing recent malware detections",
           "why": "They show malware detections, not data volume."
         },
         {
-          "answer": "Vulnerability scans",
+          "answer": "Vulnerability scans of the customer database",
           "why": "They show weaknesses."
         },
         {
-          "answer": "Badge access logs",
+          "answer": "Badge access logs for the data center",
           "why": "Physical entry only."
         }
       ],
@@ -4245,19 +4245,19 @@
     {
       "topic": "5.1–5.2 Governance & risk, part 1",
       "question": "A company decides it's too risky to store credit card numbers at all and switches to a payment processor that handles cards. Which response is this?",
-      "answer": "Avoid (plus some transfer)",
+      "answer": "Avoid, with some risk transferred",
       "why": "They no longer do the risky activity themselves.",
       "wrong": [
         {
-          "answer": "Accept",
+          "answer": "Accept, since they kept the risk",
           "why": "They didn't keep the risk."
         },
         {
-          "answer": "Mitigate",
+          "answer": "Mitigate, by adding controls to storage",
           "why": "They didn't add controls to storing cards. They stopped storing them."
         },
         {
-          "answer": "Exploit",
+          "answer": "Exploit, a response for positive risks",
           "why": "That's a response for positive risks, not threats."
         }
       ],
@@ -4266,19 +4266,19 @@
     {
       "topic": "5.1–5.2 Governance & risk, part 1",
       "question": "A control would cost $200,000 a year to prevent an expected $30,000 yearly loss. Leadership formally signs off on living with the risk. Which response, and what must be done?",
-      "answer": "Accept, and document it in the risk register with an owner",
+      "answer": "Accept, and record it in the risk register",
       "why": "Acceptance must be formal and recorded.",
       "wrong": [
         {
-          "answer": "Avoid, and stop the business process",
+          "answer": "Avoid it by stopping the business process",
           "why": "They're continuing the process."
         },
         {
-          "answer": "Transfer, and buy insurance",
+          "answer": "Transfer it by buying cyber insurance",
           "why": "They didn't transfer it."
         },
         {
-          "answer": "Mitigate, and buy the control anyway",
+          "answer": "Mitigate it by buying the control anyway",
           "why": "That wastes money compared with the loss."
         }
       ],
@@ -4287,19 +4287,19 @@
     {
       "topic": "5.1–5.2 Governance & risk, part 1",
       "question": "Which statement BEST distinguishes risk appetite from risk tolerance?",
-      "answer": "Appetite is the amount of risk the organization is willing to pursue. Tolerance is the acceptable deviation from that level.",
+      "answer": "Appetite is the target. Tolerance is the allowed variation.",
       "why": "Appetite = the overall target. Tolerance = the limits around it.",
       "wrong": [
         {
-          "answer": "Tolerance is broader than appetite",
+          "answer": "Tolerance is the broad level, and appetite the narrow limit",
           "why": "Usually tolerance is the narrower, specific range."
         },
         {
-          "answer": "They're the same thing",
+          "answer": "They are related terms that mean exactly the same thing",
           "why": "They're related but different."
         },
         {
-          "answer": "Appetite is set by IT, and tolerance by the board",
+          "answer": "Appetite is set by IT staff, and tolerance by the board",
           "why": "The board or leadership sets appetite."
         }
       ],
@@ -4329,19 +4329,19 @@
     {
       "topic": "5.1–5.2 Governance & risk, part 1",
       "question": "Who should OWN the risk of the payroll system being unavailable?",
-      "answer": "The business leader accountable for payroll (e.g., HR or Finance head)",
+      "answer": "The business leader accountable for payroll",
       "why": "The owner can make decisions and fund controls.",
       "wrong": [
         {
-          "answer": "The IT admin who runs the server",
+          "answer": "The IT admin who runs the payroll server",
           "why": "IT is the custodian, not the risk owner."
         },
         {
-          "answer": "Internal audit",
+          "answer": "The internal audit department",
           "why": "Auditors must stay independent."
         },
         {
-          "answer": "The CISO for all risks",
+          "answer": "The CISO, who owns all company risks",
           "why": "The CISO advises, but business leaders own business risks."
         }
       ],
@@ -4438,11 +4438,11 @@
       "why": "ALE drops from $24,000 to $8,000, which saves $16,000.",
       "wrong": [
         {
-          "answer": "No. It costs more than one SLE.",
+          "answer": "No. It costs more than a single $8,000 loss.",
           "why": "Compare yearly savings with yearly cost, not with one SLE."
         },
         {
-          "answer": "Yes. It saves $24,000/year.",
+          "answer": "Yes. It saves $24,000/year in losses.",
           "why": "It doesn't eliminate every event."
         },
         {
@@ -4497,19 +4497,19 @@
     {
       "topic": "5.2–5.3 Risk math & third parties",
       "question": "Two partner companies sign a non-binding document describing how they intend to share threat intel. Which document?",
-      "answer": "MOU/MOA",
+      "answer": "MOU/MOA (memorandum of understanding)",
       "why": "States intent, usually not legally binding.",
       "wrong": [
         {
-          "answer": "SLA",
+          "answer": "SLA (service level agreement)",
           "why": "SLAs are binding service commitments."
         },
         {
-          "answer": "NDA",
+          "answer": "NDA (non-disclosure agreement)",
           "why": "An NDA is binding confidentiality."
         },
         {
-          "answer": "BPA",
+          "answer": "BPA (business partnership agreement)",
           "why": "A BPA sets binding partnership terms."
         }
       ],
@@ -4564,15 +4564,15 @@
       "why": "The BIA drives recovery targets.",
       "wrong": [
         {
-          "answer": "Risk register",
+          "answer": "A risk register review",
           "why": "It tracks risks, not process downtime impacts."
         },
         {
-          "answer": "Penetration test",
+          "answer": "A penetration test of key systems",
           "why": "It tests security, not business impact."
         },
         {
-          "answer": "Tabletop exercise",
+          "answer": "A tabletop exercise with managers",
           "why": "It practices the plan, but doesn't create the targets."
         }
       ],
@@ -4581,19 +4581,19 @@
     {
       "topic": "5.2–5.3 Risk math & third parties",
       "question": "A company worries routers from a cheap reseller might be counterfeit with modified firmware. What is the BEST mitigation?",
-      "answer": "Buy from authorized vendors and verify hardware/firmware integrity",
+      "answer": "Buy from authorized vendors and verify firmware",
       "why": "Trusted supply chain plus verification.",
       "wrong": [
         {
-          "answer": "Change default passwords on arrival",
+          "answer": "Change the default passwords when they arrive",
           "why": "Good practice, but doesn't detect modified firmware."
         },
         {
-          "answer": "Put the routers behind a firewall",
+          "answer": "Put the routers behind a new firewall appliance",
           "why": "A compromised router may be the firewall's path."
         },
         {
-          "answer": "Scan them with antivirus",
+          "answer": "Scan the routers with antivirus software daily",
           "why": "Routers can't usually run AV."
         }
       ],
@@ -4602,19 +4602,19 @@
     {
       "topic": "5.2–5.3 Risk math & third parties",
       "question": "A risk heat map places a risk in the top-right corner. What does that mean?",
-      "answer": "High likelihood and high impact, so it should be addressed first",
+      "answer": "High likelihood and high impact, so address it first",
       "why": "Top-right is the most severe.",
       "wrong": [
         {
-          "answer": "Low likelihood and low impact",
+          "answer": "Low likelihood and low impact, so it can wait",
           "why": "That's bottom-left."
         },
         {
-          "answer": "It has already been accepted",
+          "answer": "It has already been accepted by management",
           "why": "Placement shows severity, not decisions."
         },
         {
-          "answer": "It's a positive risk",
+          "answer": "It's a positive risk, which is an opportunity",
           "why": "Heat maps usually show threats."
         }
       ],
@@ -4648,15 +4648,15 @@
       "why": "Some information is given.",
       "wrong": [
         {
-          "answer": "Known environment (white box)",
+          "answer": "Known environment (white box) testing",
           "why": "White box would include much more, like source code and credentials."
         },
         {
-          "answer": "Unknown environment (black box)",
+          "answer": "Unknown environment (black box) testing",
           "why": "Black box gets no information."
         },
         {
-          "answer": "Vulnerability scan",
+          "answer": "A vulnerability scan of the network",
           "why": "A scan isn't a pen test."
         }
       ],
@@ -4665,19 +4665,19 @@
     {
       "topic": "5.4–5.5 Compliance, audits & pen tests",
       "question": "A pen tester knocks a production database offline at 2 p.m. on a weekday. Which document should have prevented this?",
-      "answer": "Rules of engagement",
+      "answer": "The rules of engagement document",
       "why": "Defines scope, timing and what's off-limits.",
       "wrong": [
         {
-          "answer": "The final report",
+          "answer": "The final penetration test report",
           "why": "That's written after testing."
         },
         {
-          "answer": "An NDA",
+          "answer": "A non-disclosure agreement alone",
           "why": "Confidentiality, not limits on testing."
         },
         {
-          "answer": "The SOW alone",
+          "answer": "The statement of work alone",
           "why": "The SOW defines work. The RoE sets testing boundaries."
         }
       ],
@@ -4757,7 +4757,7 @@
           "why": "SOC 2 is separate from GDPR."
         },
         {
-          "answer": "Its domain is deleted",
+          "answer": "Its domain name is deleted by regulators",
           "why": "That's not a GDPR consequence."
         },
         {
@@ -4774,15 +4774,15 @@
       "why": "Data subjects can request deletion, with some limits.",
       "wrong": [
         {
-          "answer": "Right to access",
+          "answer": "Right of access to a copy of the data",
           "why": "That's asking for a copy of your data."
         },
         {
-          "answer": "Right to portability",
+          "answer": "Right to portability to another provider",
           "why": "That's moving your data to another provider."
         },
         {
-          "answer": "Right to object",
+          "answer": "Right to object to certain processing",
           "why": "That's objecting to certain processing."
         }
       ],
@@ -4833,19 +4833,19 @@
     {
       "topic": "5.6 Security awareness",
       "question": "A phishing simulation shows 30% of the finance team clicked. What is the BEST next step?",
-      "answer": "Give targeted training to those who clicked, then run another simulation to measure improvement",
+      "answer": "Train those who clicked, then run a new simulation",
       "why": "Train, then measure again.",
       "wrong": [
         {
-          "answer": "Publicly name the people who clicked",
+          "answer": "Publicly name the staff who clicked in a company email",
           "why": "Shaming discourages reporting."
         },
         {
-          "answer": "Block all external email to finance",
+          "answer": "Block all external email to the finance team",
           "why": "Not workable for the business."
         },
         {
-          "answer": "Stop running simulations because the results are bad",
+          "answer": "Stop running simulations because results are poor",
           "why": "You lose the measurement."
         }
       ],
@@ -4854,19 +4854,19 @@
     {
       "topic": "5.6 Security awareness",
       "question": "Which metric BEST shows a security awareness program is working?",
-      "answer": "Phishing report rate going up while click rate goes down",
+      "answer": "Report rate rising while click rate falls",
       "why": "Behavior is changing for the better.",
       "wrong": [
         {
-          "answer": "Number of training slides completed",
+          "answer": "The number of training slides completed",
           "why": "Completion isn't the same as changed behavior."
         },
         {
-          "answer": "Number of policies published",
+          "answer": "The number of policies published this year",
           "why": "Publishing doesn't prove awareness."
         },
         {
-          "answer": "Number of emails blocked by the filter",
+          "answer": "The number of emails blocked by the filter",
           "why": "That measures the filter, not people."
         }
       ],
@@ -4875,11 +4875,11 @@
     {
       "topic": "5.6 Security awareness",
       "question": "An urgent email from the 'CEO' asks an assistant to buy $2,000 of gift cards before a meeting. What should training teach them to do FIRST?",
-      "answer": "Verify the request through a separate, known channel (e.g., call the CEO's known number)",
+      "answer": "Verify through a separate, known channel",
       "why": "Out-of-band verification defeats impersonation.",
       "wrong": [
         {
-          "answer": "Reply to the email to confirm",
+          "answer": "Reply to the email to confirm the request",
           "why": "The attacker controls that thread."
         },
         {
@@ -4921,15 +4921,15 @@
       "why": "Keep sensitive info out of sight.",
       "wrong": [
         {
-          "answer": "Password complexity",
+          "answer": "Password complexity and length rules",
           "why": "The problem is visible info, not password strength."
         },
         {
-          "answer": "Phishing awareness",
+          "answer": "Phishing awareness for email users",
           "why": "No email is involved."
         },
         {
-          "answer": "Remote work security",
+          "answer": "Remote work security at home",
           "why": "This happened in the office."
         }
       ],
@@ -4938,19 +4938,19 @@
     {
       "topic": "5.6 Security awareness",
       "question": "Which password guidance is BEST to teach users?",
-      "answer": "Long, unique passphrases stored in a password manager, plus MFA",
+      "answer": "Long unique passphrases in a password manager",
       "why": "Unique passwords stop credential stuffing.",
       "wrong": [
         {
-          "answer": "Change passwords every 30 days",
+          "answer": "Change every password once every 30 days",
           "why": "Frequent forced changes lead to weak patterns."
         },
         {
-          "answer": "One very strong password for all accounts",
+          "answer": "Use one very strong password for all accounts",
           "why": "One breach exposes everything."
         },
         {
-          "answer": "Use complex 8-character passwords",
+          "answer": "Use complex 8-character passwords everywhere",
           "why": "Length matters more than complexity."
         }
       ],
@@ -4984,15 +4984,15 @@
       "why": "Role-based training matches each job's risks.",
       "wrong": [
         {
-          "answer": "They use more email than other staff",
+          "answer": "They send and receive more email than other staff",
           "why": "Volume isn't the reason."
         },
         {
-          "answer": "They're less technical",
+          "answer": "They are generally less technical than other staff",
           "why": "It's about targeting, not skill."
         },
         {
-          "answer": "Regulations require finance-only training",
+          "answer": "Regulations require training for finance staff only",
           "why": "Training should cover everyone, tailored by role."
         }
       ],
@@ -5026,15 +5026,15 @@
       "why": "Fast reporting should be rewarded so people keep doing it.",
       "wrong": [
         {
-          "answer": "Discipline them for clicking",
+          "answer": "Discipline them for clicking the phishing link",
           "why": "Punishing reporters makes people hide mistakes."
         },
         {
-          "answer": "Ignore it since they reported it",
+          "answer": "Ignore it since they reported it themselves",
           "why": "The click still needs investigation."
         },
         {
-          "answer": "Reset every password in the company",
+          "answer": "Reset every password in the company at once",
           "why": "Too broad without investigation."
         }
       ],
@@ -5043,19 +5043,19 @@
     {
       "topic": "Performance-based question practice",
       "question": "Firewall rules (top to bottom): 1) ALLOW any → 10.0.0.5 TCP 443  2) ALLOW 10.1.0.0/24 → 10.0.0.5 TCP 22  3) DENY any → any. A laptop at 10.1.0.77 tries SSH to 10.0.0.5. Another at 10.2.0.9 tries SSH to it. What happens?",
-      "answer": "10.1.0.77 is allowed by rule 2. 10.2.0.9 is denied by rule 3.",
+      "answer": "10.1.0.77 is allowed by rule 2. 10.2.0.9 is denied.",
       "why": "10.1.0.77 is inside 10.1.0.0/24, so rule 2 matches. 10.2.0.9 isn't, so it falls through to the deny.",
       "wrong": [
         {
-          "answer": "Both are allowed by rule 1",
+          "answer": "Both are allowed by rule 1, since it allows any source",
           "why": "Rule 1 is only for port 443, not SSH (22)."
         },
         {
-          "answer": "Both are denied by rule 3",
+          "answer": "Both are denied by the final deny-all rule 3",
           "why": "Rule 2 matches 10.1.0.77 first."
         },
         {
-          "answer": "Both are allowed by rule 2",
+          "answer": "Both are allowed by rule 2, which covers port 22",
           "why": "10.2.0.9 isn't in the 10.1.0.0/24 range."
         }
       ],
@@ -5089,15 +5089,15 @@
       "why": "First match wins, so the deny currently catches everything.",
       "wrong": [
         {
-          "answer": "Change the port to 80",
+          "answer": "Change the allowed port from 443 to 80",
           "why": "Then it's unencrypted, and the order is still wrong."
         },
         {
-          "answer": "Delete both rules",
+          "answer": "Delete both rules and start again",
           "why": "Then implicit deny or allow behavior is unclear."
         },
         {
-          "answer": "Add a second DENY rule",
+          "answer": "Add a second DENY rule below the first",
           "why": "That makes it worse."
         }
       ],
@@ -5106,19 +5106,19 @@
     {
       "topic": "Performance-based question practice",
       "question": "Log: 500 failed logins across 500 different users, all with 'Spring2026!', from one IP, followed by 3 successes. What happened, and what is the BEST control?",
-      "answer": "Password spraying succeeded. Enforce MFA and block the source.",
+      "answer": "Password spraying succeeded. Enforce MFA.",
       "why": "Same password across many users. MFA makes guessed passwords useless.",
       "wrong": [
         {
-          "answer": "Brute force. Lengthen the lockout.",
+          "answer": "Brute force. Lengthen the account lockout time.",
           "why": "Brute force targets one account. Lockout doesn't catch spraying well."
         },
         {
-          "answer": "Credential stuffing. Rotate certificates.",
+          "answer": "Credential stuffing. Rotate the certificates.",
           "why": "Stuffing uses varied leaked pairs. Certificates aren't relevant."
         },
         {
-          "answer": "Replay attack. Add timestamps.",
+          "answer": "Replay attack. Add timestamps to every token.",
           "why": "No captured token is being reused."
         }
       ],
@@ -5127,19 +5127,19 @@
     {
       "topic": "Performance-based question practice",
       "question": "Log: GET /download.php?file=..%2f..%2f..%2fetc%2fpasswd returns 200 OK. What happened?",
-      "answer": "A successful directory traversal (URL-encoded ../)",
+      "answer": "A successful directory traversal (encoded ../)",
       "why": "%2f is '/', and 200 means the file was returned.",
       "wrong": [
         {
-          "answer": "A failed SQL injection",
+          "answer": "A failed SQL injection against the page",
           "why": "There's no SQL, and 200 means it succeeded."
         },
         {
-          "answer": "Reflected XSS",
+          "answer": "A reflected XSS attack in the URL",
           "why": "There's no script."
         },
         {
-          "answer": "A blocked attack",
+          "answer": "A blocked attack, stopped by the firewall",
           "why": "200 OK means it wasn't blocked."
         }
       ],
@@ -5152,15 +5152,15 @@
       "why": "The -- comments out the password check.",
       "wrong": [
         {
-          "answer": "XSS. Encode output.",
+          "answer": "XSS. Encode all output to the browser.",
           "why": "No script is involved."
         },
         {
-          "answer": "Brute force. Add a CAPTCHA.",
+          "answer": "Brute force. Add a CAPTCHA to the login.",
           "why": "No guessing happened."
         },
         {
-          "answer": "CSRF. Add tokens.",
+          "answer": "CSRF. Add anti-forgery tokens to forms.",
           "why": "This isn't a forged cross-site request."
         }
       ],
@@ -5190,19 +5190,19 @@
     {
       "topic": "Performance-based question practice",
       "question": "An employee follows a contractor through a badge door, and nobody challenges them. Which TWO controls BEST address this?",
-      "answer": "An access control vestibule plus training employees to challenge tailgaters",
+      "answer": "A vestibule plus training to challenge tailgaters",
       "why": "A physical barrier plus people awareness.",
       "wrong": [
         {
-          "answer": "A WAF plus DLP",
+          "answer": "A web application firewall plus DLP software",
           "why": "Those are digital controls for a physical problem."
         },
         {
-          "answer": "CCTV only",
+          "answer": "CCTV cameras only, to record who came in",
           "why": "CCTV detects. It doesn't prevent."
         },
         {
-          "answer": "A stronger badge encryption",
+          "answer": "Stronger encryption on every employee badge",
           "why": "The badge wasn't the weak point."
         }
       ],
@@ -5211,19 +5211,19 @@
     {
       "topic": "Performance-based question practice",
       "question": "Attackers send mail as ceo@yourcompany.com to your customers. SPF exists, but DMARC is set to p=none. What is the BEST change?",
-      "answer": "Set DMARC to quarantine or reject (after monitoring)",
+      "answer": "Set DMARC to quarantine or reject",
       "why": "p=none only reports. It doesn't stop spoofing.",
       "wrong": [
         {
-          "answer": "Remove SPF",
+          "answer": "Remove SPF so that DMARC takes over",
           "why": "That makes things worse."
         },
         {
-          "answer": "Add more MX records",
+          "answer": "Add more MX records to the domain",
           "why": "MX is for receiving mail."
         },
         {
-          "answer": "Turn off DKIM",
+          "answer": "Turn off DKIM signing on outgoing mail",
           "why": "That makes things worse."
         }
       ],
@@ -5295,19 +5295,19 @@
     {
       "topic": "Performance-based question practice",
       "question": "In PaaS, who patches the runtime (e.g., the Python version), and who fixes bugs in the company's app code?",
-      "answer": "The provider patches the runtime. The customer fixes the app code.",
+      "answer": "Provider patches the runtime; customer fixes the app",
       "why": "PaaS hands the platform to the provider, but your code stays yours.",
       "wrong": [
         {
-          "answer": "The customer does both",
+          "answer": "The customer patches the runtime and fixes the app code",
           "why": "The runtime belongs to the provider in PaaS."
         },
         {
-          "answer": "The provider does both",
+          "answer": "The provider patches the runtime and fixes app code",
           "why": "Providers never fix your code."
         },
         {
-          "answer": "Neither",
+          "answer": "Neither, since the platform patches itself",
           "why": "Someone has to."
         }
       ],
@@ -5316,19 +5316,19 @@
     {
       "topic": "Performance-based question practice",
       "question": "Network: Internet → Firewall A → [zone X] → Firewall B → Internal LAN. A public web server needs to reach an internal database on port 1433. Where does the web server go, and which firewall needs a rule?",
-      "answer": "Zone X (screened subnet). Firewall B allows web server → DB on 1433 only.",
+      "answer": "Zone X (screened subnet), with Firewall B allowing 1433",
       "why": "The DMZ holds public servers. The inner firewall allows only the needed path.",
       "wrong": [
         {
-          "answer": "Internal LAN. No rule is needed.",
+          "answer": "Internal LAN. No rule is needed on either firewall.",
           "why": "Putting a public server inside exposes the LAN."
         },
         {
-          "answer": "Zone X. Firewall A allows internet → DB on 1433.",
+          "answer": "Zone X. Firewall A allows the internet → DB on 1433.",
           "why": "Never expose the database to the internet."
         },
         {
-          "answer": "Outside Firewall A",
+          "answer": "Outside Firewall A, with no protection at all",
           "why": "Then it would have no protection."
         }
       ],
@@ -5337,19 +5337,19 @@
     {
       "topic": "Performance-based question practice",
       "question": "A ransomware group is known for entering through internet-exposed RDP. Which single change MOST reduces this risk?",
-      "answer": "Block 3389 from the internet and require VPN/ZTNA with MFA for remote access",
+      "answer": "Block 3389 from the internet; require VPN with MFA",
       "why": "It removes the exposed entry point.",
       "wrong": [
         {
-          "answer": "Change RDP to port 3390",
+          "answer": "Move RDP to a non-standard port such as 3390",
           "why": "Moving the port is only obscurity."
         },
         {
-          "answer": "Block 443",
+          "answer": "Block port 443 on the perimeter firewall",
           "why": "That breaks HTTPS and doesn't affect RDP."
         },
         {
-          "answer": "Block 53",
+          "answer": "Block port 53 on the perimeter firewall",
           "why": "That breaks DNS."
         }
       ],
